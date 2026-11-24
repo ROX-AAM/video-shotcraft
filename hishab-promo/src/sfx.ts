@@ -19,9 +19,10 @@ const K = SHOTS.lockup.from;
 const lockAt = (t: number) => K + Math.round(t * (LOCKUP_ANIM - 1));
 
 export const SFX: Cue[] = [
+  { from: O + 1, dur: 28, src: WHOOSH, volume: 0.3, note: 'soft air under the wordmark letterpress (peak ≈ f14)' },
   { from: O + 97 - 13, dur: 28, src: WHOOSH, volume: 0.45, note: 'brand lockup lifts away → ledger' },
-  { from: L + 110 - 69, dur: 80, src: RISER, volume: 0.45, note: 'crane rise, swell peaks as the ledger settles' },
-  { from: L + 134 - 3, dur: 45, src: SPARKLE, volume: 0.35, note: 'Rahim Store row flips Due → Paid' },
+  { from: L + 128 - 69, dur: 80, src: RISER, volume: 0.45, note: 'crane rise, swell peaks as the ledger settles' },
+  { from: L + 134 - 3, dur: 45, src: SPARKLE, volume: 1.0, note: 'Rahim Store row flips Due → Paid' },
   { from: C + 4 - 29, dur: 48, src: WOOSH, volume: 0.8, note: 'title card words press in' },
   ...[0, 1, 2, 3, 4].map((i) => ({
     from: S + 10 + i * 3, dur: 8, src: KEY, volume: [0.42, 0.34, 0.4, 0.32, 0.38][i], note: `keystroke ${i + 1} of "rahim"`,
@@ -29,5 +30,11 @@ export const SFX: Cue[] = [
   { from: S + 42 - 13, dur: 28, src: WHOOSH, volume: 0.4, note: 'non-matching cards clear, Rahim Store slides up' },
   { from: S + 58 - 4, dur: 10, src: CLICK, volume: 0.45, trim: 11, note: 'click on the result card' },
   { from: lockAt(0.28) - 29, dur: 52, src: WOOSH, volume: 0.9, note: 'ring collapses & brakes into the mark' },
-  { from: lockAt(0.72) - 3, dur: 60, src: SPARKLE, volume: 0.5, note: 'tagline lands' },
+  { from: lockAt(0.72) - 3, dur: 60, src: SPARKLE, volume: 1.0, note: 'tagline lands' },
+];
+
+// BGM ducking windows (~-6 dB) so the two payoff sparkles read over the music
+export const DUCKS: [number, number][] = [
+  [L + 128, L + 160],
+  [lockAt(0.72) - 6, lockAt(0.72) + 30],
 ];

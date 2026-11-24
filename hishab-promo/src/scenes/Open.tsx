@@ -115,15 +115,15 @@ export const BrandInkOpen: React.FC = () => {
         {/* mono kicker typewriter + amber block cursor */}
         <div
           style={{
-            fontFamily: MONO, fontSize: 26, letterSpacing: '0.14em', color: INK2,
-            marginTop: 30, textTransform: 'uppercase', height: 30,
+            fontFamily: MONO, fontSize: 44, letterSpacing: '0.1em', color: INK2,
+            marginTop: 36, textTransform: 'uppercase', height: 50,
             display: 'flex', justifyContent: 'center', alignItems: 'center',
           }}
         >
           <span style={{ whiteSpace: 'pre' }}>{KICKER.slice(0, kickChars)}</span>
           <span
             style={{
-              display: 'inline-block', width: 14, height: 24, marginLeft: 4,
+              display: 'inline-block', width: 22, height: 40, marginLeft: 6,
               background: AMBER, opacity: cursorOn ? 0.85 : 0,
             }}
           />

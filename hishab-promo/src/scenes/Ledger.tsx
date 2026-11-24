@@ -228,7 +228,7 @@ const World: React.FC<{ frame: number }> = ({ frame }) => {
       <div style={{ opacity: 0.35 + 0.65 * headOn }}>
         <span style={text(16, 700, L.accent, { left: CX, top: HEAD_Y + 44, letterSpacing: '0.16em' })}>LIVE · KARIM GENERAL STORE</span>
         <span style={text(64, 700, L.ink, { left: CX - 3, top: HEAD_Y + 76, letterSpacing: '-0.035em' })}>Today’s sales</span>
-        <span style={text(20, 500, L.ink3, { left: CX, top: HEAD_Y + 152 })}>Updated live · 32 sales · 9 customers owe you</span>
+        <span style={text(20, 500, L.ink3, { left: CX, top: HEAD_Y + 152 })}>Updated live · 32 sales · {frame >= FLIP + 2 ? 8 : 9} customers owe you</span>
         <span style={text(104, 750, L.ink, { left: WX + WW - PAD - 520, top: HEAD_Y + 46, width: 520, textAlign: 'right', letterSpacing: '-0.045em' })}><span style={{ fontSize: 56, color: L.ink3, fontWeight: 600, letterSpacing: '-0.02em' }}>Tk </span>{fmt(kpi)}</span>
         <span style={text(20, 500, L.ink3, { left: WX + WW - PAD - 520, top: HEAD_Y + 158, width: 520, textAlign: 'right' })}>
           sold today<span style={{ color: HB.greenD, fontWeight: 600 }}>{'   ▲ 12.4% vs last week'}</span>

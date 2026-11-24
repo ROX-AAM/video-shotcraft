@@ -1,6 +1,6 @@
 // hishab demo promo — single source of truth for timing (SHOTS). Subtitles/SFX derive from it.
 import React from 'react';
-import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Sequence, interpolate, staticFile } from 'remotion';
 import { z } from 'zod';
 import { HB } from './brand';
 import { BrandInkOpen } from './scenes/Open';
@@ -10,19 +10,24 @@ import { Search } from './scenes/Search';
 import { Lockup } from './scenes/Lockup';
 import { SHOTS, TOTAL } from './timeline';
 import { FlashCut } from './fx/FlashCut';
-import { SFX } from './sfx';
+import { SFX, DUCKS } from './sfx';
 
 export { SHOTS, TOTAL };
 
 export const mainSchema = z.object({ bgm: z.boolean() });
 
 const BgmTrack: React.FC = () => {
-  const frame = useCurrentFrame();
-  // fade in over 0.5s, fade out over the last 1.2s
-  const vol = interpolate(frame, [0, 15, TOTAL - 36, TOTAL - 1], [0, 0.32, 0.32, 0], {
-    extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
-  });
-  return <Audio src={staticFile('audio/bgm/house-vibez.mp3')} volume={vol} />;
+  // per-frame volume: 0.5s fade-in, 1.2s fade-out, ~-6 dB ducks under the payoff sparkles
+  const volAt = (f: number) => {
+    const base = interpolate(f, [0, 15, TOTAL - 36, TOTAL - 1], [0, 0.32, 0.32, 0], {
+      extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
+    });
+    const duck = DUCKS.reduce((m, [a, b]) => Math.min(m, interpolate(f, [a - 6, a, b, b + 8], [1, 0.5, 0.5, 1], {
+      extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
+    })), 1);
+    return base * duck;
+  };
+  return <Audio src={staticFile('audio/bgm/house-vibez.mp3')} volume={volAt} />;
 };
 
 export const Main: React.FC<z.infer<typeof mainSchema>> = ({ bgm }) => {

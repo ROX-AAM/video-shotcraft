@@ -7,7 +7,7 @@ Mode: **autonomous free creation** (user picked "I decide everything" + a fictio
 - Audience: shop owners who track sales and customer dues (baki) in paper notebooks.
 - Core promise: every sale and every due in one place, found in seconds.
 - Must-show features: (F1) a live sales ledger with today's total, where a due gets marked paid; (F2) customer search that finds anyone instantly.
-- Format: 1920×1080, 30 fps, about 19 s, English on-screen text (no Bengali font is installed in the render box, so ৳ is written "Tk").
+- Format: 1920×1080, 30 fps, 589 frames (19.6 s), English on-screen text (no Bengali font is installed in the render box, so ৳ is written "Tk").
 - Data: everything is invented (names, areas, amounts). No real people or phone numbers.
 
 ## Requirement → execution decisions
@@ -40,7 +40,13 @@ Taken from the product page, so the film has no separate promo skin:
 | 1 | 0–104 | Open: "hishab" letterpress + kicker "THE SALES BOOK FOR SMALL SHOPS" | Crosshair draw, glyph letterpress, 1 s hold, lift out |
 | 2 | 104–269 | Ledger: camera at 3× on the tracked row (Rahim Store, Due), then crane rise to the full "Today's sales" ledger; KPI counts to Tk 48,210; the row flips Due → Paid | Crane rise, row sweeps, status flip |
 | 3 | 269–324 | Card: "Find any customer / in *seconds*." sub "1,284 customers saved" | Word letterpress, underline |
-| 4 | 324–421 | Customers page: hold full view, push into search, type "rahim", 23 cards leave, Rahim Store slides to slot 1, click, push in | Type & filter; FlashCut into 5 |
-| 5 | 421–553 | Lockup: green ring collapses to the hishab mark, wordmark slides in, tagline "EVERY SALE. EVERY TAKA." | Shrink and lockup, hold to the end |
+| 4 | 324–439 | Customers page: 22 f full-view hold, push into search, type "rahim", 23 cards leave, Rahim Store (now Settled, Tk 0 — consistent with shot 2) slides to slot 1, click, push in | Type & filter; FlashCut into 5 |
+| 5 | 439–589 | Lockup: green ring collapses to the hishab mark, wordmark slides in, tagline "EVERY SALE. EVERY TAKA." | Shrink and lockup, hold to the end |
 
-Holds: brand ≥30 f (frames 64–97), ledger settle 17 f, lockup holds for the final ~1.2 s.
+Holds: brand ≥30 f (frames 50–97), ledger settle ≈35 f, lockup holds for the final ~1.4 s (card's 132 f + 18 f extra hold).
+
+## Recorded deviations
+- **Q8 (outro as energy peak):** a calm lockup was chosen instead of a group-photo launch. The demo has only two features, so there are too few elements for a group photo, and a quiet sign-off suits a friendly small-business brand.
+- **Lockup reskin:** the card's neon-on-dark look was moved to the paper stage, with green replacing purple and the glow reduced to a faint halo. The card's tuned timing is unchanged.
+- **Search prelude:** a 42 f establishing hold plus push-in was added ahead of the card's tuned 73 f action, so the page registers before typing starts.
+- **Impact SFX:** the only CC0 impact candidates returned 403 from Freesound (rate-limited), so the ring brake uses the airy woosh's peak instead.

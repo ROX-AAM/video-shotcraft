@@ -82,7 +82,7 @@ export const Lockup: React.FC = () => {
   // 霓虹缺口态 → 实心白 O 交叉淡化（随收束进行）
   const heal = seg(t, 0.10, 0.28, E.inOutQuad);
   // 白 O → video-shotcraft 标志：落位刹车那一下（与冲击波同拍）交叉换成标志，换标时已缩到最终尺寸
-  const markIn = seg(t, 0.24, 0.32, E.inOutQuad);
+  const markIn = seg(t, 0.255, 0.295, E.inOutQuad); // short swap: avoid ring/mark double image
   // 缩放残影：按每帧缩放量给强度，静止时为 0
   const ds = Math.abs(scaleAt(t) - scaleAt(t - DT));
   const trail = Math.min(1, ds / 0.35);
@@ -108,13 +108,13 @@ export const Lockup: React.FC = () => {
     >
       <svg viewBox="0 0 30 30" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', overflow: 'visible', transform: `rotate(${rot}deg)` }}>
         {/* 霓虹晕（带缺口） */}
-        <Arcs a0={-32} a1={122} col="rgba(14,159,110,.45)" w={6.5} blur={2.5} opacity={1 - heal} />
+        <Arcs a0={-32} a1={122} col="rgba(14,159,110,.18)" w={6.5} blur={2.5} opacity={1 - heal} />
         {/* 霓虹芯：heal 过半后转纯白 */}
         {!ghost && (
-          <Arcs a0={-32} a1={122} col={HB.green} w={3.4} blur={0} opacity={(1 - heal * 0.75) * (1 - markIn)} stroke={heal > 0.5 ? HB.greenD : HB.green} />
+          <Arcs a0={-32} a1={122} col={HB.green} w={3.4} blur={0} opacity={(1 - heal * 0.75) * Math.max(0, 1 - markIn * 2.5)} stroke={heal > 0.5 ? HB.greenD : HB.green} />
         )}
         {/* 愈合后的实心白 O（过渡态，刹车时让给标志） */}
-        {!ghost && <circle cx={15} cy={15} r={10.5} fill="none" stroke={HB.green} strokeWidth={5.5} opacity={heal * (1 - markIn)} />}
+        {!ghost && <circle cx={15} cy={15} r={10.5} fill="none" stroke={HB.green} strokeWidth={5.5} opacity={heal * Math.max(0, 1 - markIn * 2.5)} />}
       </svg>
       {/* 愈合后的标准态：video-shotcraft 标志（反白版，无发光） */}
       {!ghost && markIn > 0 && (
@@ -140,7 +140,7 @@ export const Lockup: React.FC = () => {
             height: haloR * 2,
             borderRadius: '50%',
             opacity: haloA,
-            background: 'radial-gradient(circle, rgba(14,159,110,0.20) 0%, rgba(14,159,110,0.06) 38%, rgba(14,159,110,0) 70%)',
+            background: 'radial-gradient(circle, rgba(14,159,110,0.09) 0%, rgba(14,159,110,0.03) 38%, rgba(14,159,110,0) 70%)',
           }}
         />
         {/* 冲击波：细亮环 + 外圈柔光，扩散时变细变淡 */}

@@ -24,6 +24,7 @@ const WORDS: { text: string; accent?: boolean; br?: boolean }[] = [
 ];
 // 副行：video-shotcraft 的渲染队列语境（示意数据）
 const SUB = 'customers saved';
+const SUB_FS = 44; // supporting text ≥32px cap height (Q11)
 const SUB_DIGITS = '1,284';
 
 // 数字滚动列（odometer 风格，复制自 template DigitRoll，数字带双份拼接保证
@@ -32,7 +33,7 @@ const DIGITS = '0123456789';
 const DigitColumn: React.FC<{ ch: string; delay: number; lineH: number; color: string }> = ({ ch, delay, lineH, color }) => {
   const frame = useCurrentFrame();
   if (ch < '0' || ch > '9') {
-    return <span style={{ fontSize: 26, lineHeight: `${lineH}px`, color }}>{ch}</span>;
+    return <span style={{ fontSize: SUB_FS, lineHeight: `${lineH}px`, color }}>{ch}</span>;
   }
   const target = DIGITS.indexOf(ch);
   const t = interpolate(frame, [delay, delay + 22], [0, 1], {
@@ -49,7 +50,7 @@ const DigitColumn: React.FC<{ ch: string; delay: number; lineH: number; color: s
             key={j}
             style={{
               display: 'block',
-              fontSize: 26,
+              fontSize: SUB_FS,
               lineHeight: `${lineH}px`,
               color,
               fontVariantNumeric: 'tabular-nums',
@@ -64,7 +65,7 @@ const DigitColumn: React.FC<{ ch: string; delay: number; lineH: number; color: s
 };
 
 const DigitRoll: React.FC<{ value: string; delay: number; color: string }> = ({ value, delay, color }) => {
-  const lineH = 26 * 1.15;
+  const lineH = SUB_FS * 1.15;
   return (
     <span style={{ display: 'inline-flex', overflow: 'hidden', height: lineH, verticalAlign: 'bottom' }}>
       {value.split('').map((c, i) => (
@@ -147,7 +148,7 @@ export const PaperTitleCard: React.FC = () => {
           style={{
             height: 6,
             width: 220,
-            margin: '38px auto 0',
+            margin: '30px auto 0',
             borderRadius: 3,
             background: HB.green,
             transform: `scaleX(${underline})`,
@@ -156,10 +157,10 @@ export const PaperTitleCard: React.FC = () => {
         <div
           style={{
             fontFamily: MONO,
-            fontSize: 26,
+            fontSize: SUB_FS,
             letterSpacing: '0.12em',
             color: HB.ink2,
-            marginTop: 34,
+            marginTop: 30,
             opacity: subT,
             textTransform: 'uppercase',
             display: 'flex',

@@ -21,7 +21,7 @@ const layout = layoutAll;
 // PRE: establishing prelude added before the card's tuned 73f action — full-page hold,
 // then the camera eases into the search box. All original timings are kept in local
 // time (frame - PRE).
-export const PRE = 30;
+export const PRE = 42;
 export const SEARCH_DURATION = PRE + 73;
 
 const PAGE_H = layout.customers.pageH;
@@ -54,7 +54,7 @@ cards.forEach((_, i) => {
 // camera: 打字段贴近搜索框 → 打完的呼吸位拉开到满幅全景（过滤/滑位全程可见）→ 推进点击卡
 const CAM_KEYS: CamKey2D[] = [
   { frame: -PRE, cx: 960, cy: 540, zoom: 1.0 },
-  { frame: -PRE + 10, cx: 960, cy: 540, zoom: 1.0 },
+  { frame: -PRE + 22, cx: 960, cy: 540, zoom: 1.0 },
   { frame: 0, cx: 810, cy: 270, zoom: 2.0 },
   { frame: 34, cx: 810, cy: 270, zoom: 2.0 },
   { frame: 46, cx: 960, cy: 540, zoom: 1.0 },
