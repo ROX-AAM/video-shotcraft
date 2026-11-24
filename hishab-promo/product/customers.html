@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>hishab · Customers</title>
+<style>
+  :root{
+    --paper:#F5F6F1; --surface:#FFFFFF; --surface2:#F9FAF7;
+    --ink:#14201B; --ink2:#55635C; --ink3:#8C978F; --line:#E3E7E0;
+    --green:#0E9F6E; --green-d:#0B7A55; --green-bg:rgba(14,159,110,.10);
+    --amber:#B86E0B; --amber-bg:rgba(214,140,30,.13);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;background:var(--paper);font-family:Inter,system-ui,sans-serif;color:var(--ink);overflow:hidden}
+  .side{position:absolute;left:0;top:0;width:280px;height:1080px;background:var(--surface);border-right:1px solid var(--line);padding:30px 24px}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:44px}
+  .mark{width:36px;height:36px;border-radius:10px;background:var(--green);position:relative}
+  .mark:before{content:"";position:absolute;left:9px;top:9px;width:18px;height:18px;border:3.5px solid #fff;border-radius:50%;border-right-color:transparent;transform:rotate(-45deg)}
+  .brand span{font-weight:700;font-size:26px;letter-spacing:-.02em}
+  .nav a{display:flex;align-items:center;gap:12px;height:46px;padding:0 14px;border-radius:10px;font-size:17px;font-weight:500;color:var(--ink2);text-decoration:none;margin-bottom:4px}
+  .nav a i{width:18px;height:18px;border-radius:5px;border:2px solid currentColor;opacity:.7}
+  .nav a.on{background:var(--green-bg);color:var(--green-d);font-weight:600}
+  .shop{position:absolute;left:24px;right:24px;bottom:30px;padding:16px;border-radius:14px;background:var(--surface2);border:1px solid var(--line)}
+  .shop b{display:block;font-size:16px}.shop small{font-size:14px;color:var(--ink3)}
+  .main{position:absolute;left:280px;top:0;right:0;height:1080px;padding:0 66px}
+  .top{height:104px;display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:10px}
+  .top h1{font-size:38px;font-weight:700;letter-spacing:-.03em}
+  .top h1 small{font-size:18px;font-weight:500;color:var(--ink3);letter-spacing:0;margin-left:14px}
+  .btn{height:46px;padding:0 20px;border-radius:12px;background:var(--green);color:#fff;font-weight:600;font-size:16px;display:flex;align-items:center}
+  .search{position:absolute;left:66px;right:66px;top:130px;height:56px;border-radius:14px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;padding-left:52px;font-size:18px;color:var(--ink3)}
+  .search:before{content:"";position:absolute;left:20px;top:18px;width:14px;height:14px;border:2.5px solid var(--ink3);border-radius:50%}
+  .search:after{content:"";position:absolute;left:35px;top:34px;width:7px;height:2.5px;background:var(--ink3);transform:rotate(45deg)}
+  .search kbd{position:absolute;right:16px;font:600 14px 'JetBrains Mono',monospace;color:var(--ink3);border:1px solid var(--line);border-radius:7px;padding:4px 8px}
+  .chips{position:absolute;left:66px;top:212px;display:flex;gap:10px}
+  .chip{height:34px;padding:0 16px;border-radius:17px;border:1px solid var(--line);background:var(--surface);font-size:15px;font-weight:500;color:var(--ink2);display:flex;align-items:center}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .grid{position:absolute;left:66px;top:272px;display:grid;grid-template-columns:repeat(6,234px);grid-auto-rows:170px;gap:20px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+  .av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:#fff}
+  .nm{margin-top:14px;font-size:18px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+  .ar{margin-top:4px;font-size:14px;color:var(--ink3)}
+  .bal{position:absolute;right:16px;top:20px;height:26px;padding:0 10px;border-radius:13px;font-size:13px;font-weight:600;display:flex;align-items:center}
+  .bal.due{background:var(--amber-bg);color:var(--amber)} .bal.ok{background:var(--green-bg);color:var(--green-d)}
+  .amt{position:absolute;left:18px;bottom:16px;font-size:20px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .amt small{font-size:13px;color:var(--ink3);font-weight:500;margin-left:4px}
+  .last{position:absolute;right:18px;bottom:19px;font-size:13px;color:var(--ink3)}
+  body.empty .grid .card{visibility:hidden}
+  body.empty .search span{visibility:hidden}
+</style>
+</head>
+<body>
+  <div class="side">
+    <div class="brand"><div class="mark"></div><span>hishab</span></div>
+    <nav class="nav">
+      <a><i></i>Today</a><a><i></i>Sales ledger</a><a class="on"><i></i>Customers</a><a><i></i>Stock</a><a><i></i>Reports</a><a><i></i>Settings</a>
+    </nav>
+    <div class="shop"><b>Karim General Store</b><small>Mirpur 10 · Dhaka</small></div>
+  </div>
+  <div class="main">
+    <div class="top"><h1>Customers<small>1,284 saved</small></h1><div class="btn">+ New customer</div></div>
+    <div class="search"><span>Search name, phone or area…</span><kbd>⌘K</kbd></div>
+    <div class="chips"><div class="chip on">All</div><div class="chip">Has due</div><div class="chip">Regular</div><div class="chip">This week</div></div>
+    <div class="grid" id="grid"></div>
+  </div>
+<script>
+const C=[
+ ['Nasima Begum','Mirpur 10','due',1250,'2d'],['Jamal Traders','Pallabi','ok',0,'1d'],['Shila Akter','Kazipara','due',480,'5h'],['Rafiq Hossain','Mirpur 2','ok',0,'3d'],['Tania Rahman','Shewrapara','due',2100,'1w'],['Bilal Mia','Mirpur 11','ok',0,'4h'],
+ ['Moyna Khatun','Pallabi','due',760,'2d'],['Sohel Rana','Mirpur 1','ok',0,'6d'],['Farzana Islam','Kafrul','due',3400,'3d'],['Kamal Uddin','Mirpur 10','ok',0,'1d'],['Ruma Sarkar','Monipur','due',920,'8h'],['Anwar Store','Mirpur 12','ok',0,'2w'],
+ ['Liza Parvin','Pallabi','ok',0,'5d'],['Habib Ahmed','Kazipara','due',1540,'1d'],['Mitu Das','Mirpur 2','ok',0,'3h'],['Shahin Alam','Senpara','due',640,'4d'],['Rahim Store','Mirpur 10','due',2450,'2h'],['Popy Akter','Mirpur 6','ok',0,'1w'],
+ ['Nayeem Khan','Kafrul','due',310,'2d'],['Rekha Rani','Pallabi','ok',0,'9h'],['Masud Rana','Mirpur 1','due',1180,'5d'],['Sumi Begum','Monipur','ok',0,'2d'],['Tareq Aziz','Mirpur 11','due',870,'6h'],['Lucky Enterprise','Shewrapara','ok',0,'3d'],
+];
+const COL=['#0E9F6E','#2F6FDE','#B86E0B','#8A4FD3','#D2465A','#0F8A9D'];
+const g=document.getElementById('grid');
+C.forEach(([n,a,s,v,l],i)=>{
+  const ini=n.split(' ').map(w=>w[0]).join('').slice(0,2);
+  const d=document.createElement('div');d.className='card';d.dataset.title=n;
+  d.innerHTML=`<div class="av" style="background:${COL[(i*5+2)%6]}">${ini}</div><div class="nm">${n}</div><div class="ar">${a}</div>`+
+   `<div class="bal ${s}">${s==='due'?'Due':'Settled'}</div><div class="amt">${s==='due'?'Tk '+v.toLocaleString('en-US'):'Tk 0'}<small>${s==='due'?'owed':''}</small></div><div class="last">${l} ago</div>`;
+  g.appendChild(d);
+});
+</script>
+</body>
+</html>

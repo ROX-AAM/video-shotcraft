@@ -1,0 +1,229 @@
+{
+  "customers": {
+    "pageH": 1080,
+    "search": {
+      "x": 346,
+      "y": 130,
+      "w": 1508,
+      "h": 56
+    },
+    "cards": [
+      {
+        "i": 0,
+        "title": "Nasima Begum",
+        "x": 346,
+        "y": 272,
+        "w": 234,
+        "h": 170,
+        "file": "card-00.png"
+      },
+      {
+        "i": 1,
+        "title": "Jamal Traders",
+        "x": 600,
+        "y": 272,
+        "w": 234,
+        "h": 170,
+        "file": "card-01.png"
+      },
+      {
+        "i": 2,
+        "title": "Shila Akter",
+        "x": 854,
+        "y": 272,
+        "w": 234,
+        "h": 170,
+        "file": "card-02.png"
+      },
+      {
+        "i": 3,
+        "title": "Rafiq Hossain",
+        "x": 1108,
+        "y": 272,
+        "w": 234,
+        "h": 170,
+        "file": "card-03.png"
+      },
+      {
+        "i": 4,
+        "title": "Tania Rahman",
+        "x": 1362,
+        "y": 272,
+        "w": 234,
+        "h": 170,
+        "file": "card-04.png"
+      },
+      {
+        "i": 5,
+        "title": "Bilal Mia",
+        "x": 1616,
+        "y": 272,
+        "w": 234,
+        "h": 170,
+        "file": "card-05.png"
+      },
+      {
+        "i": 6,
+        "title": "Moyna Khatun",
+        "x": 346,
+        "y": 462,
+        "w": 234,
+        "h": 170,
+        "file": "card-06.png"
+      },
+      {
+        "i": 7,
+        "title": "Sohel Rana",
+        "x": 600,
+        "y": 462,
+        "w": 234,
+        "h": 170,
+        "file": "card-07.png"
+      },
+      {
+        "i": 8,
+        "title": "Farzana Islam",
+        "x": 854,
+        "y": 462,
+        "w": 234,
+        "h": 170,
+        "file": "card-08.png"
+      },
+      {
+        "i": 9,
+        "title": "Kamal Uddin",
+        "x": 1108,
+        "y": 462,
+        "w": 234,
+        "h": 170,
+        "file": "card-09.png"
+      },
+      {
+        "i": 10,
+        "title": "Ruma Sarkar",
+        "x": 1362,
+        "y": 462,
+        "w": 234,
+        "h": 170,
+        "file": "card-10.png"
+      },
+      {
+        "i": 11,
+        "title": "Anwar Store",
+        "x": 1616,
+        "y": 462,
+        "w": 234,
+        "h": 170,
+        "file": "card-11.png"
+      },
+      {
+        "i": 12,
+        "title": "Liza Parvin",
+        "x": 346,
+        "y": 652,
+        "w": 234,
+        "h": 170,
+        "file": "card-12.png"
+      },
+      {
+        "i": 13,
+        "title": "Habib Ahmed",
+        "x": 600,
+        "y": 652,
+        "w": 234,
+        "h": 170,
+        "file": "card-13.png"
+      },
+      {
+        "i": 14,
+        "title": "Mitu Das",
+        "x": 854,
+        "y": 652,
+        "w": 234,
+        "h": 170,
+        "file": "card-14.png"
+      },
+      {
+        "i": 15,
+        "title": "Shahin Alam",
+        "x": 1108,
+        "y": 652,
+        "w": 234,
+        "h": 170,
+        "file": "card-15.png"
+      },
+      {
+        "i": 16,
+        "title": "Rahim Store",
+        "x": 1362,
+        "y": 652,
+        "w": 234,
+        "h": 170,
+        "file": "card-16.png"
+      },
+      {
+        "i": 17,
+        "title": "Popy Akter",
+        "x": 1616,
+        "y": 652,
+        "w": 234,
+        "h": 170,
+        "file": "card-17.png"
+      },
+      {
+        "i": 18,
+        "title": "Nayeem Khan",
+        "x": 346,
+        "y": 842,
+        "w": 234,
+        "h": 170,
+        "file": "card-18.png"
+      },
+      {
+        "i": 19,
+        "title": "Rekha Rani",
+        "x": 600,
+        "y": 842,
+        "w": 234,
+        "h": 170,
+        "file": "card-19.png"
+      },
+      {
+        "i": 20,
+        "title": "Masud Rana",
+        "x": 854,
+        "y": 842,
+        "w": 234,
+        "h": 170,
+        "file": "card-20.png"
+      },
+      {
+        "i": 21,
+        "title": "Sumi Begum",
+        "x": 1108,
+        "y": 842,
+        "w": 234,
+        "h": 170,
+        "file": "card-21.png"
+      },
+      {
+        "i": 22,
+        "title": "Tareq Aziz",
+        "x": 1362,
+        "y": 842,
+        "w": 234,
+        "h": 170,
+        "file": "card-22.png"
+      },
+      {
+        "i": 23,
+        "title": "Lucky Enterprise",
+        "x": 1616,
+        "y": 842,
+        "w": 234,
+        "h": 170,
+        "file": "card-23.png"
+      }
+    ]
+  }
+}
