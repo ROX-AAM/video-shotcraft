@@ -1,0 +1,663 @@
+<title>hishab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: phone-first app shell — sticky header, scrolling view, bottom tab bar + centre "+" (sidebar on wide screens) */
+:root{
+  --bg:#F5F6F1; --surface:#FFFFFF; --surface2:#F9FAF7; --ink:#14201B; --ink2:#55635C; --ink3:#8C978F; --line:#E3E7E0;
+  --green:#0E9F6E; --greenD:#0B7A55; --greenBg:rgba(14,159,110,.11);
+  --amber:#B86E0B; --amberBg:rgba(214,140,30,.14); --blue:#2F6FDE; --blueBg:rgba(47,111,222,.11);
+  --red:#C8323F; --redBg:rgba(200,50,63,.10); --shadow:rgba(19,38,29,.10); --scrim:rgba(14,22,18,.45);
+  --onGreen:#FFFFFF;
+  --font:"Inter","Hind Siliguri",system-ui,sans-serif; --fontBn:"Hind Siliguri","Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1512; --surface:#17201C; --surface2:#1C2722; --ink:#EAF0EC; --ink2:#A9B6AF; --ink3:#6F7D76; --line:#26332D;
+  --green:#22B884; --greenD:#5BD3A6; --greenBg:rgba(34,184,132,.16);
+  --amber:#E6A445; --amberBg:rgba(230,164,69,.16); --blue:#7FA8F5; --blueBg:rgba(127,168,245,.15);
+  --red:#F07983; --redBg:rgba(240,121,131,.14); --shadow:rgba(0,0,0,.4); --scrim:rgba(0,0,0,.6); --onGreen:#06140E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1512; --surface:#17201C; --surface2:#1C2722; --ink:#EAF0EC; --ink2:#A9B6AF; --ink3:#6F7D76; --line:#26332D;
+  --green:#22B884; --greenD:#5BD3A6; --greenBg:rgba(34,184,132,.16);
+  --amber:#E6A445; --amberBg:rgba(230,164,69,.16); --blue:#7FA8F5; --blueBg:rgba(127,168,245,.15);
+  --red:#F07983; --redBg:rgba(240,121,131,.14); --shadow:rgba(0,0,0,.4); --scrim:rgba(0,0,0,.6); --onGreen:#06140E; color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+body.bn{font-family:var(--fontBn)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:10px}
+.num{font-variant-numeric:tabular-nums;font-family:"Inter",var(--fontBn)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+
+.shell{display:flex;min-height:100%}
+.side{display:none}
+.main{flex:1;min-width:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;align-items:center;gap:12px;padding-block:14px 10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.03em;font-family:"Inter",sans-serif}
+.mark{width:34px;height:34px;flex:none}
+.top .sp{flex:1}
+.iconbtn{height:44px;min-width:44px;padding:0 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:14px}
+.iconbtn svg{width:20px;height:20px}
+.langbtn{font-weight:700}
+
+h1.page{font-size:28px;letter-spacing:-.03em;margin:6px 0 2px;text-wrap:balance}
+.sub{color:var(--ink3);font-size:15px;margin:0 0 16px}
+.sample{display:flex;align-items:center;gap:10px;background:var(--amberBg);color:var(--amber);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;margin-bottom:14px}
+.sample button{margin-left:auto;text-decoration:underline;font-weight:700;color:inherit;min-height:32px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.hero{padding:20px;display:grid;gap:6px;background:linear-gradient(160deg,var(--surface) 55%,var(--greenBg));}
+.hero .lbl{color:var(--ink2);font-weight:600;font-size:15px}
+.hero .big{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.trend{font-weight:700;font-size:14px}
+.trend.up{color:var(--greenD)} .trend.down{color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.stat{padding:14px;min-width:0}
+.stat .k{font-size:13px;color:var(--ink3);font-weight:600}
+.stat .v{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .v.amber{color:var(--amber)} .stat .v.green{color:var(--greenD)}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+.sec{padding:16px}
+.sec h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.sec h2 .more{margin-left:auto;font-size:14px;color:var(--greenD);font-weight:600;min-height:32px}
+
+.row{display:flex;align-items:center;gap:12px;padding:10px 4px;border-top:1px solid var(--line);min-height:60px;width:100%;text-align:left}
+.row:first-of-type{border-top:0}
+button.row:hover{background:var(--surface2)}
+.av{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;font-family:"Inter",var(--fontBn)}
+.rmain{flex:1;min-width:0}
+.rt{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs{display:block;font-size:13px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ramt{text-align:right;font-weight:700;white-space:nowrap}
+.ramt small{display:block;font-weight:500;font-size:12px;color:var(--ink3)}
+.pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:12px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:3px;background:currentColor}
+.pill.paid{background:var(--greenBg);color:var(--greenD)} .pill.due{background:var(--amberBg);color:var(--amber)} .pill.part{background:var(--blueBg);color:var(--blue)}
+.btn{min-height:48px;padding:0 18px;border-radius:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri{background:var(--green);color:var(--onGreen)} .btn.pri:active{transform:scale(.98)}
+.btn.sec2{background:var(--surface2);border:1px solid var(--line)}
+.btn.dan{background:var(--redBg);color:var(--red)}
+.btn.sm{min-height:38px;padding:0 12px;border-radius:11px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+.search{position:relative;margin-bottom:12px}
+.search input{width:100%;height:54px;border-radius:14px;border:1px solid var(--line);background:var(--surface);padding:0 16px 0 48px;font-size:17px}
+.search input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px var(--greenBg)}
+.search svg{position:absolute;left:16px;top:17px;width:20px;height:20px;color:var(--ink3)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+.chip{flex:none;height:38px;padding:0 15px;border-radius:19px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px;color:var(--ink2)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+mark{background:var(--amberBg);color:inherit;border-radius:3px;padding:0 1px}
+
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.ccard{padding:16px;text-align:left;display:grid;gap:4px;position:relative;transition:transform .15s,box-shadow .15s}
+.ccard:hover{transform:translateY(-2px);box-shadow:0 8px 24px -10px var(--shadow)}
+.ccard .pill{position:absolute;right:14px;top:16px}
+.ccard .nm{font-weight:700;font-size:17px;margin-top:8px}
+.ccard .ar{color:var(--ink3);font-size:14px}
+.ccard .ft{display:flex;align-items:baseline;justify-content:space-between;margin-top:8px}
+.ccard .amt{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.ccard .amt.z{color:var(--ink3)}
+
+.day{position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);z-index:5;background:var(--bg);display:flex;justify-content:space-between;align-items:baseline;padding:14px 4px 6px;font-weight:700;color:var(--ink2);font-size:14px}
+.day .num{color:var(--ink)}
+.list{padding:2px 12px}
+
+.empty{text-align:center;padding:36px 16px;color:var(--ink2)}
+.empty svg{width:56px;height:56px;color:var(--ink3);margin-bottom:8px}
+.empty p{margin:0 0 14px}
+
+/* tab bar */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:end;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;justify-content:center;font-size:12px;font-weight:600;color:var(--ink3);border-radius:12px}
+.tab svg{width:24px;height:24px}
+.tab.on{color:var(--greenD)}
+.fab{justify-self:center;width:64px;height:64px;border-radius:20px;background:var(--green);color:var(--onGreen);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(14,159,110,.6);transform:translateY(-14px)}
+.fab svg{width:30px;height:30px}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:40;opacity:0;transition:opacity .2s}
+.scrim.show{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--surface);border-radius:22px 22px 0 0;max-height:92%;overflow:auto;transform:translateY(100%);transition:transform .22s cubic-bezier(.2,.8,.2,1);padding:10px max(18px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.sheet.show{transform:none}
+.grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.sheet h3{font-size:21px;margin:4px 0 14px;display:flex;align-items:center;gap:10px}
+.sheet h3 .x{margin-left:auto}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field>label,.flabel{font-size:14px;font-weight:700;color:var(--ink2)}
+.inp{height:50px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);padding:0 14px;font-size:17px;width:100%}
+.inp:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px var(--greenBg)}
+.amtview{font-size:46px;font-weight:800;letter-spacing:-.04em;text-align:center;padding:6px 0 10px}
+.amtview .cur{color:var(--ink3);font-size:30px;margin-right:4px}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.key{height:56px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);font-size:24px;font-weight:700}
+.key:active{background:var(--greenBg)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface2);border:1px solid var(--line);padding:5px;border-radius:14px}
+.seg button{min-height:46px;border-radius:10px;font-weight:700;color:var(--ink2)}
+.seg button.on.paid{background:var(--green);color:var(--onGreen)} .seg button.on.due{background:var(--amber);color:#fff} .seg button.on.part{background:var(--blue);color:#fff}
+.err{color:var(--red);font-size:14px;font-weight:600}
+.picker{border:1px solid var(--line);border-radius:12px;max-height:200px;overflow:auto;background:var(--surface2)}
+.picker button{display:flex;gap:10px;align-items:center;width:100%;padding:8px 12px;min-height:48px;text-align:left;border-top:1px solid var(--line)}
+.picker button:first-child{border-top:0}
+.picked{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--green);background:var(--greenBg);border-radius:12px;min-height:52px}
+.picked .x{margin-left:auto;color:var(--greenD);font-weight:700;min-height:36px;padding:0 6px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stmt{width:100%;border-collapse:collapse;font-size:14px}
+.stmt td{padding:9px 4px;border-top:1px solid var(--line);vertical-align:top}
+.stmt td.r{text-align:right;white-space:nowrap}
+.msgbox{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px;white-space:pre-wrap;margin-bottom:10px;user-select:all}
+textarea.inp{height:110px;padding:10px 14px;font-size:13px;font-family:ui-monospace,monospace}
+
+/* toast */
+.toast{position:fixed;left:50%;width:max-content;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:60;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px 12px 18px;display:flex;gap:14px;align-items:center;font-weight:600;box-shadow:0 12px 30px -10px var(--shadow);transition:all .2s;max-width:calc(100% - 32px);pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{color:var(--green);font-weight:800;min-height:36px;padding:0 6px}
+
+/* charts */
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--ink3);font-size:19px;font-family:"Inter",sans-serif}
+.bars rect{fill:var(--green)} .bars rect.due{fill:var(--amber)}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--ink2);margin-top:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin-bottom:10px;font-size:14px}
+.hbar .track{grid-column:1/-1;height:8px;border-radius:4px;background:var(--surface2);overflow:hidden}
+.hbar .fill{height:100%;border-radius:4px;background:var(--green)}
+.summary{font-size:17px;line-height:1.55;padding:18px;background:var(--greenBg);border:0}
+.summary b{color:var(--greenD)}
+
+@keyframes flip{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+.pop{animation:flip .35s ease-out}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@media (min-width:900px){
+  .side{display:flex;flex-direction:column;width:250px;flex:none;position:sticky;top:0;height:100vh;background:var(--surface);border-right:1px solid var(--line);padding:24px 16px}
+  .side .brand{margin:0 8px 30px}
+  .side .nav{display:grid;gap:4px}
+  .side .nav button{display:flex;gap:12px;align-items:center;height:48px;padding:0 14px;border-radius:12px;font-weight:600;color:var(--ink2);text-align:left}
+  .side .nav button svg{width:20px;height:20px}
+  .side .nav button.on{background:var(--greenBg);color:var(--greenD)}
+  .side .add{margin:18px 0 0}
+  .side .shop{margin-top:auto;padding:14px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);text-align:left}
+  .side .shop b{display:block} .side .shop small{color:var(--ink3)}
+  nav.tabs{display:none}
+  .top .brand{display:none}
+  .main{padding-bottom:40px;padding-left:32px;padding-right:32px}
+  .grid2{grid-template-columns:1fr 1fr}
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;width:520px;border-radius:22px;transform:translate(-50%,-46%);opacity:0;transition:all .2s;max-height:88vh}
+  .sheet.show{transform:translate(-50%,-50%);opacity:1}
+  .grab{display:none}
+  .toast{bottom:28px}
+  .stats .v{font-size:24px}
+}
+@media (max-width:420px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.hero .big{font-size:38px}}
+</style>
+
+<div class="shell">
+  <aside class="side" aria-label="Main">
+    <div class="brand"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="var(--green)"/><path d="M24.4 11.6A9 9 0 1 0 24.4 24.4" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>hishab</div>
+    <div class="nav" id="sideNav"></div>
+    <button class="btn pri add" id="sideAdd"></button>
+    <button class="shop" id="sideShop"></button>
+  </aside>
+  <main class="main"><div class="wrap">
+    <header class="top">
+      <div class="brand"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="var(--green)"/><path d="M24.4 11.6A9 9 0 1 0 24.4 24.4" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>hishab</div>
+      <div class="sp"></div>
+      <button class="iconbtn langbtn" id="langBtn" aria-label="Change language"></button>
+      <button class="iconbtn" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </header>
+    <div id="view"></div>
+  </div></main>
+</div>
+<nav class="tabs" id="tabs" aria-label="Main"></nav>
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastUndo"></button></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- i18n ---------- */
+const T={
+ bn:{today:"আজ",sales:"বিক্রি",customers:"কাস্টমার",reports:"রিপোর্ট",settings:"সেটিংস",newSale:"নতুন বিক্রি",
+  todaySales:"আজকের বিক্রি",vsLast:"গত সপ্তাহের এই দিনের তুলনায়",cashToday:"আজ নগদ পেয়েছেন",newDue:"আজ নতুন বাকি",totalDue:"মোট বাকি",
+  owesN:n=>`${n} জন কাস্টমারের কাছে`,topDue:"সবচেয়ে বেশি বাকি",recent:"সাম্প্রতিক বিক্রি",seeAll:"সব দেখুন",remind:"মনে করান",
+  sample:"এগুলো নমুনা ডেটা।",clearSample:"মুছে নিজে শুরু করুন",walkin:"সাধারণ কাস্টমার",
+  paid:"পরিশোধিত",due:"বাকি",part:"আংশিক",all:"সব",hasDue:"বাকি আছে",settled:"পরিশোধিত",regular:"নিয়মিত",thisWeek:"এই সপ্তাহ",
+  searchCust:"নাম, ফোন বা এলাকা দিয়ে খুঁজুন…",searchSales:"কাস্টমার বা পণ্য দিয়ে খুঁজুন…",saved:n=>`${n} জন সেভ করা`,
+  ago:{m:"মিনিট আগে",h:"ঘণ্টা আগে",d:"দিন আগে",now:"এইমাত্র"},owed:"বাকি",
+  amount:"টাকার পরিমাণ",customer:"কাস্টমার (ঐচ্ছিক)",pickCust:"কাস্টমার খুঁজুন বা নতুন যোগ করুন",addNew:n=>`+ "${n}" নতুন কাস্টমার হিসেবে যোগ করুন`,
+  note:"কী বিক্রি হলো (ঐচ্ছিক)",notePh:"যেমন: চাল ৫ কেজি, তেল",status:"পেমেন্ট",method:"কীভাবে পেলেন",received:"কত টাকা পেয়েছেন",
+  save:"সেভ করুন",cancel:"বাতিল",savedSale:"বিক্রি সেভ হয়েছে",undo:"ফিরিয়ে আনুন",undone:"ফিরিয়ে আনা হয়েছে",
+  eAmt:"টাকার পরিমাণ লিখুন",eDueCust:"বাকি রাখতে কাস্টমার বেছে নিন",ePart:"পাওয়া টাকা মোট টাকার চেয়ে কম হতে হবে",
+  cash:"নগদ",bkash:"বিকাশ",nagad:"নগদ (অ্যাপ)",card:"কার্ড",
+  markPaid:"পুরো টাকা পেয়েছি",recvPart:"কিছু টাকা পেয়েছি",del:"মুছুন",delQ:"এই বিক্রিটা মুছে ফেলবেন?",yesDel:"হ্যাঁ, মুছুন",deleted:"মুছে ফেলা হয়েছে",
+  markedPaid:"পরিশোধিত হিসেবে চিহ্নিত",receive:"টাকা জমা নিন",recvd:"টাকা জমা হয়েছে",eRecv:"বাকির চেয়ে বেশি নেওয়া যাবে না",
+  call:"কল",history:"লেনদেনের হিসাব",balance:"বাকি",sale:"বিক্রি",payment:"জমা",phone:"ফোন",area:"এলাকা",name:"নাম",
+  reminderMsg:(n,a,s)=>`আসসালামু আলাইকুম ${n},\n${s}-এ আপনার ${a} টাকা বাকি আছে। সুবিধামতো সময়ে পরিশোধ করার অনুরোধ রইল। ধন্যবাদ।`,
+  copy:"কপি করুন",copied:"কপি হয়েছে",openSms:"SMS অ্যাপে খুলুন",openWa:"WhatsApp-এ খুলুন",reminderNote:"মেসেজটা কপি করে পাঠান। লিংক সব ফোনে কাজ নাও করতে পারে।",
+  d7:"৭ দিন",d30:"৩০ দিন",dailySales:"প্রতিদিনের বিক্রি",cashVsDue:"নগদ বনাম বাকি",topCust:"সেরা কাস্টমার",methods:"পেমেন্টের ধরন",
+  summary:(tot,pct,up,due,n,days)=>`গত ${days} দিনে বিক্রি <b>${tot}</b>, আগের ${days} দিনের চেয়ে ${pct}% ${up?"বেশি":"কম"}। এখনো <b>${due}</b> বাকি আছে ${n} জন কাস্টমারের কাছে।`,
+  shop:"দোকানের নাম",owner:"মালিকের নাম",lang:"ভাষা",theme:"থিম",auto:"ফোনের মতো",light:"হালকা",dark:"গাঢ়",backup:"ব্যাকআপ",
+  backupHelp:"নিচের লেখাটা কপি করে কোথাও রেখে দিন। পরে এখানে পেস্ট করে সব ফেরত আনা যাবে।",restore:"ব্যাকআপ থেকে ফেরত আনুন",restored:"ডেটা ফেরত এসেছে",badBackup:"ব্যাকআপ লেখাটা ঠিক নেই",
+  pasteHere:"ব্যাকআপ লেখা এখানে পেস্ট করুন",resetAll:"সব ডেটা মুছুন",resetQ:"সব বিক্রি ও কাস্টমার মুছে যাবে। নিশ্চিত?",cleared:"সব মুছে ফেলা হয়েছে",
+  storageNote:"ডেটা শুধু এই ফোনের ব্রাউজারে থাকে। নিয়মিত ব্যাকআপ রাখুন।",csv:"CSV কপি করুন",
+  emptyToday:"আজ এখনো কোনো বিক্রি নেই। + চাপুন, প্রথম বিক্রিটা যোগ করুন।",emptySales:"কোনো বিক্রি পাওয়া যায়নি।",emptyCust:"কোনো কাস্টমার পাওয়া যায়নি।",
+  noDue:"কারো কাছে বাকি নেই",newCust:"নতুন কাস্টমার",addCust:"কাস্টমার যোগ করুন",custAdded:"কাস্টমার যোগ হয়েছে",eName:"নাম লিখুন",
+  close:"বন্ধ",total:"মোট",receivedLbl:"পেয়েছেন",lastBuy:"শেষ কেনা",tk:"৳"},
+ en:{today:"Today",sales:"Sales",customers:"Customers",reports:"Reports",settings:"Settings",newSale:"New sale",
+  todaySales:"Today's sales",vsLast:"vs same day last week",cashToday:"Cash received today",newDue:"New dues today",totalDue:"Total due",
+  owesN:n=>`from ${n} customers`,topDue:"Who owes the most",recent:"Recent sales",seeAll:"See all",remind:"Remind",
+  sample:"This is sample data.",clearSample:"Clear it and start fresh",walkin:"Walk-in customer",
+  paid:"Paid",due:"Due",part:"Part paid",all:"All",hasDue:"Has due",settled:"Settled",regular:"Regular",thisWeek:"This week",
+  searchCust:"Search name, phone or area…",searchSales:"Search customer or items…",saved:n=>`${n} saved`,
+  ago:{m:"min ago",h:"h ago",d:"d ago",now:"just now"},owed:"owed",
+  amount:"Amount",customer:"Customer (optional)",pickCust:"Search or add a customer",addNew:n=>`+ Add "${n}" as a new customer`,
+  note:"What was sold (optional)",notePh:"e.g. Rice 5kg, oil",status:"Payment",method:"Paid with",received:"Amount received",
+  save:"Save sale",cancel:"Cancel",savedSale:"Sale saved",undo:"Undo",undone:"Undone",
+  eAmt:"Enter an amount",eDueCust:"Pick a customer to record a due",ePart:"Received amount must be less than the total",
+  cash:"Cash",bkash:"bKash",nagad:"Nagad",card:"Card",
+  markPaid:"Got full payment",recvPart:"Got part payment",del:"Delete",delQ:"Delete this sale?",yesDel:"Yes, delete",deleted:"Deleted",
+  markedPaid:"Marked as paid",receive:"Receive payment",recvd:"Payment recorded",eRecv:"Can't be more than the due",
+  call:"Call",history:"Statement",balance:"Due",sale:"Sale",payment:"Payment",phone:"Phone",area:"Area",name:"Name",
+  reminderMsg:(n,a,s)=>`Hello ${n},\nYou have Tk ${a} due at ${s}. Please pay when convenient. Thank you.`,
+  copy:"Copy",copied:"Copied",openSms:"Open in SMS",openWa:"Open in WhatsApp",reminderNote:"Copy the message and send it. The links may not work on every phone.",
+  d7:"7 days",d30:"30 days",dailySales:"Daily sales",cashVsDue:"Cash vs due",topCust:"Top customers",methods:"Payment methods",
+  summary:(tot,pct,up,due,n,days)=>`In the last ${days} days you sold <b>${tot}</b>, ${pct}% ${up?"more":"less"} than the ${days} days before. <b>${due}</b> is still due from ${n} customers.`,
+  shop:"Shop name",owner:"Owner name",lang:"Language",theme:"Theme",auto:"Match phone",light:"Light",dark:"Dark",backup:"Backup",
+  backupHelp:"Copy this text and keep it somewhere safe. Paste it back here later to restore everything.",restore:"Restore from backup",restored:"Data restored",badBackup:"That backup text isn't valid",
+  pasteHere:"Paste backup text here",resetAll:"Delete all data",resetQ:"All sales and customers will be deleted. Are you sure?",cleared:"Everything deleted",
+  storageNote:"Data lives only in this phone's browser. Keep regular backups.",csv:"Copy as CSV",
+  emptyToday:"No sales yet today. Tap + to add your first sale.",emptySales:"No sales found.",emptyCust:"No customers found.",
+  noDue:"Nobody owes you anything",newCust:"New customer",addCust:"Add customer",custAdded:"Customer added",eName:"Enter a name",
+  close:"Close",total:"Total",receivedLbl:"received",lastBuy:"Last bought",tk:"Tk"}
+};
+const BN="০১২৩৪৫৬৭৮৯";
+let S; // state
+const t=k=>T[S.settings.lang][k];
+const bnd=s=>S.settings.lang==="bn"?String(s).replace(/\d/g,d=>BN[d]):String(s);
+const money=v=>{const n=Math.round(v).toLocaleString(S.settings.lang==="bn"?"en-IN":"en-US");return S.settings.lang==="bn"?"৳"+bnd(n):"Tk "+n};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const DAY=864e5;
+const sod=ts=>{const d=new Date(ts);d.setHours(0,0,0,0);return d.getTime()};
+const ago=ts=>{const m=Math.floor((Date.now()-ts)/6e4),A=t("ago");if(m<1)return A.now;if(m<60)return bnd(m)+" "+A.m;const h=Math.floor(m/60);if(h<24)return bnd(h)+" "+A.h;return bnd(Math.floor(h/24))+" "+A.d};
+const timeOf=ts=>{const d=new Date(ts);return bnd(String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"))};
+const dayLabel=ts=>{const d0=sod(Date.now()),d=sod(ts);if(d===d0)return t("today");if(d===d0-DAY)return S.settings.lang==="bn"?"গতকাল":"Yesterday";const dt=new Date(ts);return dt.toLocaleDateString(S.settings.lang==="bn"?"bn-BD":"en-GB",{weekday:"short",day:"numeric",month:"short"})};
+const COLORS=["#0E9F6E","#2F6FDE","#B86E0B","#8A4FD3","#D2465A","#0F8A9D"];
+const uid=()=>Math.random().toString(36).slice(2,10);
+
+/* ---------- storage ---------- */
+const KEY="hishab.v1";
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return null}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- sample data (deterministic) ---------- */
+function seedData(){
+  let x=7;const rnd=()=>{x=(x*16807)%2147483647;return (x-1)/2147483646};
+  const names=[["Nasima Begum","নাসিমা বেগম","Mirpur 10"],["Jamal Traders","জামাল ট্রেডার্স","Pallabi"],["Shila Akter","শিলা আক্তার","Kazipara"],["Rafiq Hossain","রফিক হোসেন","Mirpur 2"],["Tania Rahman","তানিয়া রহমান","Shewrapara"],["Bilal Mia","বিলাল মিয়া","Mirpur 11"],["Moyna Khatun","ময়না খাতুন","Pallabi"],["Sohel Rana","সোহেল রানা","Mirpur 1"],["Farzana Islam","ফারজানা ইসলাম","Kafrul"],["Kamal Uddin","কামাল উদ্দিন","Mirpur 10"],["Ruma Sarkar","রুমা সরকার","Monipur"],["Anwar Store","আনোয়ার স্টোর","Mirpur 12"],["Liza Parvin","লিজা পারভীন","Pallabi"],["Habib Ahmed","হাবিব আহমেদ","Kazipara"],["Mitu Das","মিতু দাস","Mirpur 2"],["Shahin Alam","শাহীন আলম","Senpara"],["Rahim Store","রহিম স্টোর","Mirpur 10"],["Popy Akter","পপি আক্তার","Mirpur 6"],["Nayeem Khan","নাঈম খান","Kafrul"],["Rekha Rani","রেখা রানী","Pallabi"],["Masud Rana","মাসুদ রানা","Mirpur 1"],["Sumi Begum","সুমি বেগম","Monipur"],["Tareq Aziz","তারেক আজিজ","Mirpur 11"],["Lucky Enterprise","লাকি এন্টারপ্রাইজ","Shewrapara"],["Karim Bhai","করিম ভাই","Mirpur 10"]];
+  const now=Date.now();
+  const customers=names.map((n,i)=>({id:"c"+i,name:n[0],nameBn:n[1],area:n[2],phone:"01"+(7+i%3)+"0000"+String(1000+i*37).slice(-4),color:COLORS[(i*5+2)%6],created:now-40*DAY}));
+  const items=[["Rice 5kg, oil","চাল ৫ কেজি, তেল"],["Sugar 2kg","চিনি ২ কেজি"],["Lentils, salt","ডাল, লবণ"],["Tea, biscuits","চা, বিস্কুট"],["Flour 2kg, eggs","আটা ২ কেজি, ডিম"],["Soap, detergent","সাবান, ডিটারজেন্ট"],["Milk powder","গুঁড়া দুধ"],["Onion 3kg","পেঁয়াজ ৩ কেজি"],["Oil 5L, spices","তেল ৫ লিটার, মসলা"],["Rice 25kg sack","চাল ২৫ কেজির বস্তা"],["Potato 5kg","আলু ৫ কেজি"],["Biscuits, juice","বিস্কুট, জুস"]];
+  const methods=["cash","cash","cash","bkash","nagad","card"];
+  const sales=[];let no=1000;
+  for(let d=34;d>=0;d--){
+    const n=d===0?9:5+Math.floor(rnd()*6);
+    for(let k=0;k<n;k++){
+      const ts=d===0? now-(k+1)*(25+Math.floor(rnd()*30))*6e4 : sod(now-d*DAY)+(8+(k*12/n))*36e5+Math.floor(rnd()*30)*6e4;
+      const walk=rnd()<.3;const c=walk?null:customers[Math.floor(rnd()*customers.length)];
+      const amount=Math.round((150+rnd()*rnd()*3400)/10)*10;
+      const r=rnd();let paid=amount;
+      if(c&&r<.22)paid=0;else if(c&&r<.32)paid=Math.round(amount*(.3+rnd()*.4)/10)*10;
+      if(d>12&&paid<amount&&rnd()<.75)paid=amount;
+      const it=items[Math.floor(rnd()*items.length)];
+      sales.push({id:uid(),no:++no,cid:c?c.id:null,amount,paid,method:paid===0?"cash":methods[Math.floor(rnd()*methods.length)],note:it[0],noteBn:it[1],ts});
+    }
+  }
+  // make the story: Rahim Store owes a recent sack of rice
+  sales.push({id:uid(),no:++no,cid:"c16",amount:2450,paid:0,method:"cash",note:"Rice 25kg sack",noteBn:"চাল ২৫ কেজির বস্তা",ts:now-2*36e5});
+  sales.sort((a,b)=>a.ts-b.ts);sales.forEach((s,i)=>s.no=1001+i);
+  return {customers,sales,payments:[],sample:true};
+}
+function fresh(){return{settings:{lang:"bn",theme:"auto",shop:"করিম জেনারেল স্টোর",shopEn:"Karim General Store",area:"Mirpur 10, Dhaka",owner:""},...seedData(),tab:"today"}}
+
+/* ---------- derived ---------- */
+const cust=id=>S.customers.find(c=>c.id===id);
+const cname=c=>c?(S.settings.lang==="bn"&&c.nameBn?c.nameBn:c.name):t("walkin");
+const note=s=>S.settings.lang==="bn"&&s.noteBn?s.noteBn:(s.note||"");
+const shopName=()=>S.settings.lang==="bn"?(S.settings.shop||S.settings.shopEn):(S.settings.shopEn||S.settings.shop);
+const st=s=>s.paid>=s.amount?"paid":s.paid<=0?"due":"part";
+const dueOf=cid=>S.sales.reduce((a,s)=>a+(s.cid===cid?Math.max(0,s.amount-s.paid):0),0);
+const initials=c=>{if(!c)return"?";const n=cname(c).trim().split(/\s+/);return (n[0][0]+(n[1]?n[1][0]:"")).toUpperCase()};
+const avatar=c=>`<span class="av" style="background:${c?c.color:"var(--ink3)"}" aria-hidden="true">${esc(initials(c))}</span>`;
+const pill=k=>`<span class="pill ${k}">${t(k)}</span>`;
+const lastBuy=cid=>{let m=0;for(const s of S.sales)if(s.cid===cid&&s.ts>m)m=s.ts;return m};
+
+/* ---------- icons ---------- */
+const I={
+ today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+ sales:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',
+ customers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.8 3.1 2.5 3.5 5.2"/></svg>',
+ reports:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+ x:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></svg>'
+};
+const TABS=["today","sales","customers","reports"];
+
+/* ---------- shell ---------- */
+function renderShell(){
+  document.body.classList.toggle("bn",S.settings.lang==="bn");
+  document.documentElement.lang=S.settings.lang;
+  const th=S.settings.theme;if(th==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",th);
+  $("#langBtn").textContent=S.settings.lang==="bn"?"EN":"বাং";
+  const tb=TABS.map(k=>`<button class="tab ${S.tab===k?"on":""}" data-tab="${k}" aria-current="${S.tab===k?"page":"false"}">${I[k]}<span>${t(k)}</span></button>`);
+  $("#tabs").innerHTML=tb[0]+tb[1]+`<button class="fab" id="fab" aria-label="${t("newSale")}">${I.plus}</button>`+tb[2]+tb[3];
+  $("#sideNav").innerHTML=TABS.map(k=>`<button class="${S.tab===k?"on":""}" data-tab="${k}">${I[k]}${t(k)}</button>`).join("");
+  $("#sideAdd").innerHTML=I.plus.replace('<svg','<svg width="20" height="20"')+t("newSale");
+  $("#sideShop").innerHTML=`<b>${esc(shopName())}</b><small>${esc(S.settings.area)}</small>`;
+}
+function render(){renderShell();const v=$("#view");v.innerHTML=VIEWS[S.tab]();bindView()}
+function go(tab){S.tab=tab;persist();render();window.scrollTo(0,0)}
+
+const sampleBanner=()=>S.sample?`<div class="sample">${t("sample")}<button data-act="clearSample">${t("clearSample")}</button></div>`:"";
+const emptyBox=(msg,btn)=>`<div class="empty">${I.box}<p>${msg}</p>${btn||""}</div>`;
+const saleRow=s=>{const c=cust(s.cid),k=st(s);return `<button class="row" data-sale="${s.id}">${avatar(c)}<span class="rmain"><span class="rt">${esc(cname(c))}</span><span class="rs">${bnd("#"+s.no)} · ${esc(note(s))||"—"} · ${timeOf(s.ts)}</span></span><span class="ramt num">${money(s.amount)}<small>${pill(k)}</small></span></button>`};
+
+/* ---------- views ---------- */
+const VIEWS={
+ today(){
+  const d0=sod(Date.now());const today=S.sales.filter(s=>s.ts>=d0);
+  const tot=today.reduce((a,s)=>a+s.amount,0);
+  const lw=S.sales.filter(s=>s.ts>=d0-7*DAY&&s.ts<=Date.now()-7*DAY).reduce((a,s)=>a+s.amount,0);
+  const pct=lw?Math.round((tot-lw)/lw*1000)/10:0;
+  const cashToday=today.reduce((a,s)=>a+s.paid,0)+S.payments.filter(p=>p.ts>=d0).reduce((a,p)=>a+p.amount,0);
+  const newDue=today.reduce((a,s)=>a+Math.max(0,s.amount-s.paid),0);
+  const debtors=S.customers.map(c=>({c,d:dueOf(c.id)})).filter(x=>x.d>0).sort((a,b)=>b.d-a.d);
+  const totalDue=debtors.reduce((a,x)=>a+x.d,0);
+  const recent=[...S.sales].sort((a,b)=>b.ts-a.ts).slice(0,8);
+  return `${sampleBanner()}<h1 class="page">${esc(shopName())}</h1><p class="sub">${new Date().toLocaleDateString(S.settings.lang==="bn"?"bn-BD":"en-GB",{weekday:"long",day:"numeric",month:"long"})}</p>
+  <div class="card hero"><span class="lbl">${t("todaySales")}</span><span class="big num">${money(tot)}</span>
+   ${lw?`<span class="trend ${pct>=0?"up":"down"}">${pct>=0?"▲":"▼"} ${bnd(Math.abs(pct))}% <span style="color:var(--ink3);font-weight:500">${t("vsLast")}</span></span>`:""}</div>
+  <div class="stats"><div class="card stat"><div class="k">${t("cashToday")}</div><div class="v green num">${money(cashToday)}</div></div>
+   <div class="card stat"><div class="k">${t("newDue")}</div><div class="v amber num">${money(newDue)}</div></div>
+   <div class="card stat"><div class="k">${t("totalDue")}</div><div class="v num">${money(totalDue)}</div><div class="k" style="font-weight:500">${t("owesN")(bnd(debtors.length))}</div></div></div>
+  <div class="grid2">
+   <section class="card sec"><h2>${t("topDue")}<button class="more" data-tab="customers" data-filter="due">${t("seeAll")}</button></h2>
+    ${debtors.length?debtors.slice(0,5).map(x=>`<div class="row"><button class="av-btn" data-cust="${x.c.id}" style="display:flex;gap:12px;align-items:center;flex:1;min-width:0;text-align:left;min-height:48px">${avatar(x.c)}<span class="rmain"><span class="rt">${esc(cname(x.c))}</span><span class="rs">${esc(x.c.area)} · ${ago(lastBuy(x.c.id))}</span></span><span class="ramt num" style="color:var(--amber)">${money(x.d)}</span></button><button class="btn sec2 sm" data-remind="${x.c.id}">${t("remind")}</button></div>`).join(""):emptyBox(t("noDue"))}
+   </section>
+   <section class="card sec"><h2>${t("recent")}<button class="more" data-tab="sales">${t("seeAll")}</button></h2>
+    ${recent.length?recent.map(saleRow).join(""):emptyBox(t("emptyToday"))}
+   </section>
+  </div>`;
+ },
+ sales(){
+  const f=UI.salesFilter,q=UI.salesQ.trim().toLowerCase();
+  let list=[...S.sales].sort((a,b)=>b.ts-a.ts).filter(s=>f==="all"||st(s)===f).filter(s=>{if(!q)return true;const c=cust(s.cid);return [c&&c.name,c&&c.nameBn,s.note,s.noteBn,String(s.no)].join(" ").toLowerCase().includes(q)});
+  const groups=[];let cur=null;
+  for(const s of list.slice(0,UI.salesLimit)){const d=sod(s.ts);if(!cur||cur.d!==d){cur={d,items:[]};groups.push(cur)}cur.items.push(s)}
+  const dayTot=d=>S.sales.filter(s=>sod(s.ts)===d).reduce((a,s)=>a+s.amount,0);
+  return `<h1 class="page">${t("sales")}</h1><p class="sub">${bnd(S.sales.length)} · ${money(S.sales.reduce((a,s)=>a+s.amount,0))}</p>
+  <div class="search">${I.search}<input id="salesQ" type="search" placeholder="${t("searchSales")}" value="${esc(UI.salesQ)}" aria-label="${t("searchSales")}"></div>
+  <div class="chips" role="tablist">${["all","paid","due","part"].map(k=>`<button class="chip ${f===k?"on":""}" data-sf="${k}">${t(k)}</button>`).join("")}</div>
+  ${groups.length?groups.map(g=>`<div class="day"><span>${dayLabel(g.d)}</span><span class="num">${money(dayTot(g.d))}</span></div><div class="card list">${g.items.map(saleRow).join("")}</div>`).join(""):emptyBox(t("emptySales"))}
+  ${list.length>UI.salesLimit?`<div style="text-align:center;margin-top:16px"><button class="btn sec2" data-act="more">${t("seeAll")} (${bnd(list.length-UI.salesLimit)})</button></div>`:""}`;
+ },
+ customers(){
+  const f=UI.custFilter,q=UI.custQ.trim().toLowerCase(),w=Date.now()-7*DAY;
+  const counts={};for(const s of S.sales)if(s.cid)counts[s.cid]=(counts[s.cid]||0)+1;
+  let list=S.customers.map(c=>({c,d:dueOf(c.id),lb:lastBuy(c.id)}))
+   .filter(x=>f==="all"||(f==="due"&&x.d>0)||(f==="regular"&&(counts[x.c.id]||0)>=8)||(f==="week"&&x.lb>=w))
+   .filter(x=>!q||[x.c.name,x.c.nameBn,x.c.phone,x.c.area].join(" ").toLowerCase().includes(q))
+   .sort((a,b)=>b.lb-a.lb);
+  const hl=s=>{s=String(s);if(!q)return esc(s);const i=s.toLowerCase().indexOf(q);if(i<0)return esc(s);return esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length))};
+  return `<div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:0"><h1 class="page">${t("customers")}</h1><p class="sub">${t("saved")(bnd(S.customers.length))}</p></div><button class="btn sec2" data-act="addCust" style="margin-bottom:16px">+ ${t("newCust")}</button></div>
+  <div class="search">${I.search}<input id="custQ" type="search" placeholder="${t("searchCust")}" value="${esc(UI.custQ)}" aria-label="${t("searchCust")}"></div>
+  <div class="chips">${[["all","all"],["due","hasDue"],["regular","regular"],["week","thisWeek"]].map(([k,l])=>`<button class="chip ${f===k?"on":""}" data-cf="${k}">${t(l)}</button>`).join("")}</div>
+  ${list.length?`<div class="cgrid">${list.map(x=>`<button class="card ccard" data-cust="${x.c.id}">${avatar(x.c)}${x.d>0?pill("due"):`<span class="pill paid">${t("settled")}</span>`}<span class="nm">${hl(cname(x.c))}</span><span class="ar">${hl(x.c.area)} · <span class="num">${hl(bnd(x.c.phone))}</span></span><span class="ft"><span class="amt num ${x.d>0?"":"z"}">${money(x.d)}${x.d>0?` <small style="font-size:12px;color:var(--ink3);font-weight:500">${t("owed")}</small>`:""}</span><span class="rs">${x.lb?ago(x.lb):""}</span></span></button>`).join("")}</div>`:emptyBox(t("emptyCust"),`<button class="btn pri" data-act="addCust">+ ${t("newCust")}</button>`)}`;
+ },
+ reports(){
+  const days=UI.repDays,now=Date.now(),d0=sod(now);
+  const buckets=[];for(let i=days-1;i>=0;i--){const d=d0-i*DAY;const ss=S.sales.filter(s=>sod(s.ts)===d);buckets.push({d,cash:ss.reduce((a,s)=>a+s.paid,0),due:ss.reduce((a,s)=>a+Math.max(0,s.amount-s.paid),0)})}
+  const inRange=S.sales.filter(s=>s.ts>=d0-(days-1)*DAY);
+  const prev=S.sales.filter(s=>s.ts>=d0-(2*days-1)*DAY&&s.ts<d0-(days-1)*DAY);
+  const tot=inRange.reduce((a,s)=>a+s.amount,0),ptot=prev.reduce((a,s)=>a+s.amount,0);
+  const pct=ptot?Math.round(Math.abs(tot-ptot)/ptot*100):0;
+  const debtors=S.customers.filter(c=>dueOf(c.id)>0);const totalDue=debtors.reduce((a,c)=>a+dueOf(c.id),0);
+  const cash=inRange.reduce((a,s)=>a+s.paid,0),due=tot-cash;
+  const byC={};inRange.forEach(s=>{if(s.cid)byC[s.cid]=(byC[s.cid]||0)+s.amount});
+  const top=Object.entries(byC).sort((a,b)=>b[1]-a[1]).slice(0,5);const topMax=top.length?top[0][1]:1;
+  const byM={cash:0,bkash:0,nagad:0,card:0};inRange.forEach(s=>{if(s.paid>0)byM[s.method]=(byM[s.method]||0)+s.paid});
+  const mTot=Object.values(byM).reduce((a,b)=>a+b,0)||1;
+  // bar chart
+  const W=640,H=260,P={l:58,r:8,t:12,b:36};const max=Math.max(1,...buckets.map(b=>b.cash+b.due));
+  const nice=(()=>{const p=Math.pow(10,Math.floor(Math.log10(max)));const m=[1,2,2.5,5,10].find(k=>k*p>=max/4)*p;return m})();
+  const top_=Math.ceil(max/nice)*nice;const y=v=>P.t+(H-P.t-P.b)*(1-v/top_);const bw=(W-P.l-P.r)/buckets.length;
+  let svg=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t("dailySales")}">`;
+  for(let v=0;v<=top_;v+=nice){svg+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${P.l-6}" y="${y(v)+4}" text-anchor="end">${bnd(v>=1000?(v/1000)+"k":v)}</text>`}
+  svg+='<g class="bars">';buckets.forEach((b,i)=>{const x=P.l+i*bw+bw*.18,w=bw*.64;svg+=`<rect x="${x}" y="${y(b.cash)}" width="${w}" height="${y(0)-y(b.cash)}" rx="3"><title>${money(b.cash)}</title></rect><rect class="due" x="${x}" y="${y(b.cash+b.due)}" width="${w}" height="${y(b.cash)-y(b.cash+b.due)}" rx="3"><title>${money(b.due)}</title></rect>`;
+   const every=days>10?5:1;if((buckets.length-1-i)%every===0){const dt=new Date(b.d);svg+=`<text x="${x+w/2}" y="${H-6}" text-anchor="middle">${bnd(dt.getDate())}</text>`}});
+  svg+="</g></svg>";
+  const mName={cash:t("cash"),bkash:t("bkash"),nagad:t("nagad"),card:t("card")};
+  return `<h1 class="page">${t("reports")}</h1>
+  <div class="chips" style="margin-top:10px">${[7,30].map(d=>`<button class="chip ${days===d?"on":""}" data-rd="${d}">${t("d"+d)}</button>`).join("")}</div>
+  <div class="card summary">${t("summary")(money(tot),bnd(pct),tot>=ptot,money(totalDue),bnd(debtors.length),bnd(days))}</div>
+  <div class="grid2">
+   <section class="card sec" style="grid-column:1/-1"><h2>${t("dailySales")}</h2>${svg}<div class="legend"><span><i style="background:var(--green)"></i>${t("receivedLbl")}</span><span><i style="background:var(--amber)"></i>${t("due")}</span></div></section>
+   <section class="card sec"><h2>${t("cashVsDue")}</h2>
+    <div class="hbar"><span>${t("receivedLbl")}</span><b class="num">${money(cash)}</b><div class="track"><div class="fill" style="width:${tot?cash/tot*100:0}%"></div></div></div>
+    <div class="hbar"><span>${t("due")}</span><b class="num">${money(due)}</b><div class="track"><div class="fill" style="width:${tot?due/tot*100:0}%;background:var(--amber)"></div></div></div>
+    <h2 style="margin-top:18px">${t("methods")}</h2>
+    ${Object.entries(byM).map(([k,v])=>`<div class="hbar"><span>${mName[k]}</span><b class="num">${money(v)} <span style="color:var(--ink3);font-weight:500">${bnd(Math.round(v/mTot*100))}%</span></b><div class="track"><div class="fill" style="width:${v/mTot*100}%;background:var(--blue)"></div></div></div>`).join("")}
+   </section>
+   <section class="card sec"><h2>${t("topCust")}</h2>
+    ${top.length?top.map(([id,v])=>{const c=cust(id);return `<div class="hbar"><span style="display:flex;gap:10px;align-items:center;min-width:0">${avatar(c)}<span class="rt">${esc(cname(c))}</span></span><b class="num">${money(v)}</b><div class="track"><div class="fill" style="width:${v/topMax*100}%"></div></div></div>`}).join(""):emptyBox(t("emptySales"))}
+   </section>
+  </div>`;
+ }
+};
+const UI={salesFilter:"all",salesQ:"",salesLimit:60,custFilter:"all",custQ:"",repDays:7};
+
+function bindView(){
+  const sq=$("#salesQ");if(sq)sq.oninput=e=>{UI.salesQ=e.target.value;rerenderKeepFocus("salesQ")};
+  const cq=$("#custQ");if(cq)cq.oninput=e=>{UI.custQ=e.target.value;rerenderKeepFocus("custQ")};
+}
+function rerenderKeepFocus(id){const el=$("#"+id);const pos=el.selectionStart;$("#view").innerHTML=VIEWS[S.tab]();bindView();const n=$("#"+id);n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}
+
+/* ---------- toast with undo ---------- */
+let toastT,undoFn=null;
+function toast(msg,undo){$("#toastMsg").textContent=msg;const b=$("#toastUndo");undoFn=undo||null;b.hidden=!undo;b.textContent=t("undo");$("#toast").classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>{$("#toast").classList.remove("show");undoFn=null},undo?5000:2200)}
+$("#toastUndo").onclick=()=>{if(undoFn){undoFn();undoFn=null;persist();render();toast(t("undone"))}};
+const snapshot=()=>JSON.stringify({customers:S.customers,sales:S.sales,payments:S.payments,sample:S.sample});
+const restoreSnap=j=>{Object.assign(S,JSON.parse(j))};
+
+/* ---------- sheet ---------- */
+let lastFocus=null;
+function openSheet(html,onBind){lastFocus=document.activeElement;const sh=$("#sheet"),sc=$("#scrim");sh.innerHTML=`<div class="grab"></div>`+html;sh.hidden=false;sc.hidden=false;requestAnimationFrame(()=>{sh.classList.add("show");sc.classList.add("show")});onBind&&onBind(sh);const f=sh.querySelector("[autofocus]")||sh.querySelector("button,input");f&&setTimeout(()=>f.focus(),60)}
+function closeSheet(){const sh=$("#sheet"),sc=$("#scrim");sh.classList.remove("show");sc.classList.remove("show");setTimeout(()=>{sh.hidden=true;sc.hidden=true;sh.innerHTML=""},220);lastFocus&&lastFocus.focus&&lastFocus.focus()}
+$("#scrim").onclick=closeSheet;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#sheet").hidden)closeSheet()});
+const head=title=>`<h3>${title}<button class="x iconbtn" data-close aria-label="${t("close")}">${I.x}</button></h3>`;
+
+/* --- add sale --- */
+function addSale(preCid){
+  const F={amt:"",cid:preCid||null,q:"",note:"",status:"paid",method:"cash",recv:"",err:""};
+  const draw=sh=>{
+    const c=cust(F.cid);
+    const matches=F.q?S.customers.filter(x=>[x.name,x.nameBn,x.phone,x.area].join(" ").toLowerCase().includes(F.q.toLowerCase())).slice(0,6):[];
+    sh.innerHTML=`<div class="grab"></div>${head(t("newSale"))}
+     <div class="flabel" id="amtL">${t("amount")}</div>
+     <div class="amtview num" aria-labelledby="amtL" aria-live="polite"><span class="cur">${t("tk")}</span>${F.amt?bnd(Number(F.amt).toLocaleString(S.settings.lang==="bn"?"en-IN":"en-US")):`<span style="color:var(--ink3)">${bnd(0)}</span>`}</div>
+     <div class="keypad">${["1","2","3","4","5","6","7","8","9","00","0","⌫"].map(k=>`<button class="key num" data-k="${k}" aria-label="${k==="⌫"?"Delete":k}">${k==="⌫"?k:bnd(k)}</button>`).join("")}</div>
+     <div class="field"><span class="flabel">${t("status")}</span><div class="seg">${["paid","due","part"].map(k=>`<button class="${k} ${F.status===k?"on":""}" data-st="${k}" aria-pressed="${F.status===k}">${t(k)}</button>`).join("")}</div></div>
+     ${F.status==="part"?`<div class="field"><label for="recv">${t("received")}</label><input class="inp num" id="recv" inputmode="numeric" value="${esc(F.recv)}" placeholder="0"></div>`:""}
+     <div class="field"><span class="flabel">${t("customer")}</span>
+      ${c?`<div class="picked">${avatar(c)}<span class="rmain"><span class="rt">${esc(cname(c))}</span><span class="rs">${esc(c.area)} · ${t("due")} ${money(dueOf(c.id))}</span></span><button class="x" data-unpick>${t("close")}</button></div>`:
+      `<div class="search" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cq" type="search" placeholder="${t("pickCust")}" value="${esc(F.q)}" autocomplete="off"></div>
+       ${F.q?`<div class="picker" style="margin-top:6px">${matches.map(x=>`<button data-pick="${x.id}">${avatar(x)}<span class="rmain"><span class="rt">${esc(cname(x))}</span><span class="rs">${esc(x.area)}</span></span></button>`).join("")}<button data-newc style="color:var(--greenD);font-weight:700">${esc(t("addNew")(F.q))}</button></div>`:""}`}
+     </div>
+     ${F.status!=="due"?`<div class="field"><span class="flabel">${t("method")}</span><div class="chips" style="margin:0">${["cash","bkash","nagad","card"].map(k=>`<button class="chip ${F.method===k?"on":""}" data-m="${k}">${t(k)}</button>`).join("")}</div></div>`:""}
+     <div class="field"><label for="nt">${t("note")}</label><input class="inp" id="nt" value="${esc(F.note)}" placeholder="${t("notePh")}"></div>
+     ${F.err?`<p class="err" role="alert">${F.err}</p>`:""}
+     <button class="btn pri" style="width:100%;font-size:18px;min-height:56px" data-save>${t("save")}${F.amt?" · "+money(Number(F.amt)):""}</button>`;
+    bindSheet(sh);
+  };
+  const bindSheet=sh=>{
+    sh.querySelector("[data-close]").onclick=closeSheet;
+    sh.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==="⌫")F.amt=F.amt.slice(0,-1);else if(F.amt.length<8&&!(F.amt===""&&k.startsWith("0")))F.amt+=k;F.err="";keep(sh,"[data-k='"+k+"']")});
+    sh.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{F.status=b.dataset.st;F.err="";keep(sh,"[data-st='"+F.status+"']")});
+    sh.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{F.method=b.dataset.m;keep(sh,"[data-m='"+F.method+"']")});
+    const cq=sh.querySelector("#cq");if(cq)cq.oninput=e=>{F.q=e.target.value;keep(sh,"#cq",true)};
+    sh.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{F.cid=b.dataset.pick;F.q="";F.err="";keep(sh,"[data-unpick]")});
+    const nc=sh.querySelector("[data-newc]");if(nc)nc.onclick=()=>{const c={id:"c"+uid(),name:F.q.trim(),nameBn:"",area:"",phone:"",color:COLORS[S.customers.length%6],created:Date.now()};S.customers.push(c);F.cid=c.id;F.q="";keep(sh,"[data-unpick]")};
+    const up=sh.querySelector("[data-unpick]");if(up)up.onclick=()=>{F.cid=null;keep(sh,"#cq")};
+    const nt=sh.querySelector("#nt");nt.oninput=e=>F.note=e.target.value;
+    const rv=sh.querySelector("#recv");if(rv)rv.oninput=e=>{F.recv=e.target.value.replace(/[^\d]/g,"")};
+    sh.querySelector("[data-save]").onclick=()=>{
+      const amt=Number(F.amt);if(!amt){F.err=t("eAmt");return draw(sh)}
+      if(F.status!=="paid"&&!F.cid){F.err=t("eDueCust");return draw(sh)}
+      let paid=amt;if(F.status==="due")paid=0;if(F.status==="part"){paid=Number(F.recv||0);if(!(paid>0&&paid<amt)){F.err=t("ePart");return draw(sh)}}
+      const snap=snapshot();
+      S.sales.push({id:uid(),no:(S.sales.reduce((m,s)=>Math.max(m,s.no),1000))+1,cid:F.cid,amount:amt,paid,method:F.method,note:F.note.trim(),ts:Date.now()});
+      persist();closeSheet();render();toast(t("savedSale")+" · "+money(amt),()=>restoreSnap(snap));
+    };
+  };
+  const keep=(sh,sel,isInput)=>{draw(sh);const el=sh.querySelector(sel);if(el){el.focus();if(isInput){const v=el.value.length;try{el.setSelectionRange(v,v)}catch(e){}}}};
+  openSheet("",draw);
+}
+
+/* --- sale detail --- */
+function saleDetail(id){
+  const draw=sh=>{
+    const s=S.sales.find(x=>x.id===id);if(!s)return closeSheet();const c=cust(s.cid),k=st(s);
+    sh.innerHTML=`<div class="grab"></div>${head(bnd("#"+s.no))}
+     <div class="row" style="border:0">${avatar(c)}<span class="rmain"><span class="rt">${esc(cname(c))}</span><span class="rs">${dayLabel(s.ts)} · ${timeOf(s.ts)} · ${t(s.method)}</span></span><span id="stp">${pill(k)}</span></div>
+     <div class="amtview num">${money(s.amount)}</div>
+     ${note(s)?`<p style="text-align:center;margin:-6px 0 14px;color:var(--ink2)">${esc(note(s))}</p>`:""}
+     <div class="card" style="padding:12px 14px;display:flex;justify-content:space-between;margin-bottom:14px;background:var(--surface2)"><span>${t("receivedLbl")} <b class="num">${money(s.paid)}</b></span><span>${t("due")} <b class="num" style="color:${s.amount>s.paid?"var(--amber)":"inherit"}">${money(s.amount-s.paid)}</b></span></div>
+     ${k!=="paid"?`<div class="actions" style="margin-bottom:10px"><button class="btn pri" data-full>${t("markPaid")}</button><button class="btn sec2" data-partial>${t("recvPart")}</button></div>
+      <div id="partBox" hidden class="field"><label for="pamt">${t("received")}</label><div style="display:flex;gap:8px"><input class="inp num" id="pamt" inputmode="numeric" placeholder="0"><button class="btn pri" data-pok>${t("save")}</button></div><p class="err" id="perr" hidden></p></div>`:""}
+     <div id="delBox"><button class="btn dan" style="width:100%" data-del>${t("del")}</button></div>`;
+    sh.querySelector("[data-close]").onclick=closeSheet;
+    const full=sh.querySelector("[data-full]");if(full)full.onclick=()=>{const snap=snapshot();s.paid=s.amount;persist();render();draw(sh);const p=sh.querySelector("#stp .pill");p&&p.classList.add("pop");toast(t("markedPaid"),()=>restoreSnap(snap))};
+    const pa=sh.querySelector("[data-partial]");if(pa)pa.onclick=()=>{sh.querySelector("#partBox").hidden=false;sh.querySelector("#pamt").focus()};
+    const pok=sh.querySelector("[data-pok]");if(pok)pok.onclick=()=>{const v=Number(sh.querySelector("#pamt").value.replace(/[^\d]/g,""));const e=sh.querySelector("#perr");if(!v){e.textContent=t("eAmt");e.hidden=false;return}if(v>s.amount-s.paid){e.textContent=t("eRecv");e.hidden=false;return}const snap=snapshot();s.paid+=v;persist();render();draw(sh);toast(t("recvd")+" · "+money(v),()=>restoreSnap(snap))};
+    sh.querySelector("[data-del]").onclick=()=>{sh.querySelector("#delBox").innerHTML=`<p style="font-weight:700;margin:0 0 10px">${t("delQ")}</p><div class="actions"><button class="btn sec2" data-no>${t("cancel")}</button><button class="btn dan" data-yes>${t("yesDel")}</button></div>`;
+      sh.querySelector("[data-no]").onclick=()=>draw(sh);
+      sh.querySelector("[data-yes]").onclick=()=>{const snap=snapshot();S.sales=S.sales.filter(x=>x.id!==id);persist();closeSheet();render();toast(t("deleted"),()=>restoreSnap(snap))}};
+  };
+  openSheet("",draw);
+}
+
+/* --- customer detail --- */
+function custDetail(cid){
+  const draw=sh=>{
+    const c=cust(cid);if(!c)return closeSheet();const d=dueOf(cid);
+    const ev=[...S.sales.filter(s=>s.cid===cid).map(s=>({ts:s.ts,kind:"sale",amt:s.amount,paid:Math.min(s.paid,s.amount),label:(note(s)||t("sale"))+" "+bnd("#"+s.no)})),...S.payments.filter(p=>p.cid===cid).map(p=>({ts:p.ts,kind:"pay",amt:p.amount,label:t("payment")+" · "+t(p.method)}))].sort((a,b)=>a.ts-b.ts);
+    let bal=0;const rows=ev.map(e=>{if(e.kind==="sale")bal+=e.amt-e.paid;return {...e,bal}});
+    // payments recorded via FIFO already reduced sale.paid; show payment rows without changing balance twice
+    sh.innerHTML=`<div class="grab"></div>${head(esc(cname(c)))}
+     <div class="row" style="border:0">${avatar(c)}<span class="rmain"><span class="rt">${esc(c.area||"—")}</span><span class="rs num">${esc(bnd(c.phone||"—"))}</span></span>${d>0?pill("due"):`<span class="pill paid">${t("settled")}</span>`}</div>
+     <div class="card" style="padding:16px;margin:6px 0 14px;background:${d>0?"var(--amberBg)":"var(--greenBg)"};border:0"><div style="font-weight:600;color:var(--ink2)">${t("totalDue")}</div><div class="num" style="font-size:36px;font-weight:800;letter-spacing:-.03em;color:${d>0?"var(--amber)":"var(--greenD)"}">${money(d)}</div></div>
+     <div class="actions" style="margin-bottom:10px">${d>0?`<button class="btn pri" data-recv>${t("receive")}</button><button class="btn sec2" data-remind="${cid}">${t("remind")}</button>`:`<button class="btn pri" data-sale>${t("newSale")}</button><a class="btn sec2" href="tel:${esc(c.phone)}" style="text-decoration:none;color:inherit">${t("call")}</a>`}</div>
+     <div id="recvBox" hidden class="field"><label for="ramt">${t("received")}</label><div style="display:flex;gap:8px"><input class="inp num" id="ramt" inputmode="numeric" placeholder="${esc(String(d))}"><button class="btn pri" data-rok>${t("save")}</button></div><div class="chips" style="margin:4px 0 0">${["cash","bkash","nagad"].map((k,i)=>`<button class="chip ${i===0?"on":""}" data-rm="${k}">${t(k)}</button>`).join("")}</div><p class="err" id="rerr" hidden></p></div>
+     <h4 style="margin:16px 0 4px">${t("history")}</h4>
+     <div style="overflow-x:auto"><table class="stmt"><tbody>${rows.slice().reverse().slice(0,40).map(r=>`<tr><td><b>${esc(r.label)}</b><br><span style="color:var(--ink3)">${dayLabel(r.ts)} · ${timeOf(r.ts)}</span></td><td class="r num" style="color:${r.kind==="pay"?"var(--greenD)":"inherit"}">${r.kind==="pay"?"− "+money(r.amt):money(r.amt)}${r.kind==="sale"&&r.paid>0&&r.paid<r.amt?`<br><span style="color:var(--ink3)">${t("receivedLbl")} ${money(r.paid)}</span>`:""}</td><td class="r">${r.kind==="sale"?pill(r.paid>=r.amt?"paid":r.paid<=0?"due":"part"):""}</td></tr>`).join("")||`<tr><td>${t("emptySales")}</td></tr>`}</tbody></table></div>`;
+    sh.querySelector("[data-close]").onclick=closeSheet;
+    let rm="cash";
+    const rb=sh.querySelector("[data-recv]");if(rb)rb.onclick=()=>{sh.querySelector("#recvBox").hidden=false;const i=sh.querySelector("#ramt");i.value=String(d);i.focus();i.select()};
+    sh.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{rm=b.dataset.rm;sh.querySelectorAll("[data-rm]").forEach(x=>x.classList.toggle("on",x===b))});
+    const ok=sh.querySelector("[data-rok]");if(ok)ok.onclick=()=>{const v=Number(sh.querySelector("#ramt").value.replace(/[^\d]/g,""));const e=sh.querySelector("#rerr");if(!v){e.textContent=t("eAmt");e.hidden=false;return}if(v>d){e.textContent=t("eRecv");e.hidden=false;return}
+      const snap=snapshot();let left=v;for(const s of S.sales.filter(s=>s.cid===cid&&s.paid<s.amount).sort((a,b)=>a.ts-b.ts)){const take=Math.min(left,s.amount-s.paid);s.paid+=take;left-=take;if(!left)break}
+      S.payments.push({id:uid(),cid,amount:v,method:rm,ts:Date.now()});persist();render();draw(sh);toast(t("recvd")+" · "+money(v),()=>restoreSnap(snap))};
+    const rem=sh.querySelector("[data-remind]");if(rem)rem.onclick=()=>remind(cid);
+    const ns=sh.querySelector("[data-sale]");if(ns)ns.onclick=()=>{closeSheet();setTimeout(()=>addSale(cid),240)};
+  };
+  openSheet("",draw);
+}
+
+/* --- reminder --- */
+function remind(cid){
+  const c=cust(cid),d=dueOf(cid);const amt=S.settings.lang==="bn"?bnd(d.toLocaleString("en-IN")):d.toLocaleString("en-US");
+  const msg=t("reminderMsg")(cname(c),amt,shopName());const ph=(c.phone||"").replace(/\D/g,"");
+  openSheet(`${head(t("remind")+" · "+esc(cname(c)))}<div class="msgbox" id="msg">${esc(msg)}</div>
+   <p class="sub" style="margin-bottom:12px">${t("reminderNote")}</p>
+   <div class="actions"><button class="btn pri" data-copy>${t("copy")}</button><a class="btn sec2" style="text-decoration:none;color:inherit" target="_blank" rel="noopener" href="https://wa.me/88${ph}?text=${encodeURIComponent(msg)}">${t("openWa")}</a></div>
+   <p style="margin:12px 0 0;text-align:center"><a style="color:var(--greenD);font-weight:600" href="sms:${ph}?body=${encodeURIComponent(msg)}">${t("openSms")}</a> · <span class="num" style="user-select:all">${esc(bnd(c.phone||""))}</span></p>`,
+   sh=>{sh.querySelector("[data-close]").onclick=closeSheet;sh.querySelector("[data-copy]").onclick=()=>copyText(msg)});
+}
+function copyText(txt){const done=()=>toast(t("copied"));try{navigator.clipboard.writeText(txt).then(done,()=>fallback())}catch(e){fallback()}
+  function fallback(){const m=document.getElementById("msg")||document.getElementById("bk");if(m){const r=document.createRange();r.selectNodeContents(m);const s=getSelection();s.removeAllRanges();s.addRange(r)}}}
+
+/* --- add customer --- */
+function addCustomer(){
+  openSheet(`${head(t("newCust"))}<div class="field"><label for="cn">${t("name")}</label><input class="inp" id="cn" autofocus></div>
+   <div class="field"><label for="cp">${t("phone")}</label><input class="inp num" id="cp" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+   <div class="field"><label for="ca">${t("area")}</label><input class="inp" id="ca"></div><p class="err" id="cerr" hidden></p>
+   <button class="btn pri" style="width:100%" data-ok>${t("addCust")}</button>`,sh=>{
+    sh.querySelector("[data-close]").onclick=closeSheet;
+    sh.querySelector("[data-ok]").onclick=()=>{const n=sh.querySelector("#cn").value.trim();if(!n){const e=sh.querySelector("#cerr");e.textContent=t("eName");e.hidden=false;return}
+     const snap=snapshot();S.customers.push({id:"c"+uid(),name:n,nameBn:"",phone:sh.querySelector("#cp").value.trim(),area:sh.querySelector("#ca").value.trim(),color:COLORS[S.customers.length%6],created:Date.now()});persist();closeSheet();render();toast(t("custAdded"),()=>restoreSnap(snap))}});
+}
+
+/* --- settings --- */
+function settings(){
+  const st_=S.settings;
+  const draw=sh=>{
+    const bk=JSON.stringify({customers:S.customers,sales:S.sales,payments:S.payments,settings:S.settings});
+    sh.innerHTML=`<div class="grab"></div>${head(t("settings"))}
+     <div class="field"><label for="sn">${t("shop")}</label><input class="inp" id="sn" value="${esc(st_.lang==="bn"?st_.shop:st_.shopEn)}"></div>
+     <div class="field"><label for="sa">${t("area")}</label><input class="inp" id="sa" value="${esc(st_.area)}"></div>
+     <div class="field"><span class="flabel">${t("lang")}</span><div class="seg" style="grid-template-columns:1fr 1fr"><button class="${st_.lang==="bn"?"on paid":""}" data-l="bn">বাংলা</button><button class="${st_.lang==="en"?"on paid":""}" data-l="en">English</button></div></div>
+     <div class="field"><span class="flabel">${t("theme")}</span><div class="seg">${["auto","light","dark"].map(k=>`<button class="${st_.theme===k?"on paid":""}" data-th="${k}">${t(k)}</button>`).join("")}</div></div>
+     <div class="field"><span class="flabel">${t("backup")}</span><p class="sub" style="margin:0">${t("storageNote")} ${t("backupHelp")}</p>
+      <div class="msgbox" id="bk" style="max-height:90px;overflow:auto;font-size:11px;font-family:ui-monospace,monospace;word-break:break-all">${esc(bk)}</div>
+      <div class="actions"><button class="btn sec2" data-cbk>${t("copy")}</button><button class="btn sec2" data-csv>${t("csv")}</button></div></div>
+     <div class="field"><label for="rs">${t("restore")}</label><textarea class="inp" id="rs" placeholder="${t("pasteHere")}"></textarea><button class="btn sec2" data-rs>${t("restore")}</button><p class="err" id="rserr" hidden></p></div>
+     <div id="rz">${S.sample?`<button class="btn sec2" style="width:100%;margin-bottom:10px" data-act="clearSample">${t("clearSample")}</button>`:""}<button class="btn dan" style="width:100%" data-reset>${t("resetAll")}</button></div>`;
+    sh.querySelector("[data-close]").onclick=closeSheet;
+    sh.querySelector("#sn").onchange=e=>{if(st_.lang==="bn")st_.shop=e.target.value;else st_.shopEn=e.target.value;persist();render()};
+    sh.querySelector("#sa").onchange=e=>{st_.area=e.target.value;persist();render()};
+    sh.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{st_.lang=b.dataset.l;persist();render();draw(sh)});
+    sh.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{st_.theme=b.dataset.th;persist();render();draw(sh)});
+    sh.querySelector("[data-cbk]").onclick=()=>copyText(bk);
+    sh.querySelector("[data-csv]").onclick=()=>{const lines=["no,date,time,customer,items,amount,paid,due,method"];[...S.sales].sort((a,b)=>a.ts-b.ts).forEach(s=>{const d=new Date(s.ts),c=cust(s.cid);lines.push([s.no,d.toISOString().slice(0,10),d.toTimeString().slice(0,5),c?c.name:"Walk-in",s.note||"",s.amount,s.paid,s.amount-s.paid,s.method].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(","))});copyText(lines.join("\n"))};
+    sh.querySelector("[data-rs]").onclick=()=>{try{const j=JSON.parse(sh.querySelector("#rs").value);if(!Array.isArray(j.sales)||!Array.isArray(j.customers))throw 0;S.customers=j.customers;S.sales=j.sales;S.payments=j.payments||[];if(j.settings)S.settings=Object.assign(S.settings,j.settings);S.sample=false;persist();closeSheet();render();toast(t("restored"))}catch(e){const er=sh.querySelector("#rserr");er.textContent=t("badBackup");er.hidden=false}};
+    sh.querySelector("[data-reset]").onclick=()=>{sh.querySelector("#rz").innerHTML=`<p style="font-weight:700;margin:0 0 10px">${t("resetQ")}</p><div class="actions"><button class="btn sec2" data-no>${t("cancel")}</button><button class="btn dan" data-yes>${t("yesDel")}</button></div>`;
+     sh.querySelector("[data-no]").onclick=()=>draw(sh);sh.querySelector("[data-yes]").onclick=()=>{const snap=snapshot();S.customers=[];S.sales=[];S.payments=[];S.sample=false;persist();closeSheet();render();toast(t("cleared"),()=>restoreSnap(snap))}};
+  };
+  openSheet("",draw);
+}
+
+/* ---------- global clicks ---------- */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,a");if(!b)return;
+  if(b.closest("#sheet")&&!b.dataset.act)return;
+  if(b.dataset.tab){if(b.dataset.filter)UI.custFilter=b.dataset.filter;return go(b.dataset.tab)}
+  if(b.id==="fab"||b.id==="sideAdd")return addSale();
+  if(b.id==="setBtn"||b.id==="sideShop")return settings();
+  if(b.id==="langBtn"){S.settings.lang=S.settings.lang==="bn"?"en":"bn";persist();return render()}
+  if(b.dataset.sale)return saleDetail(b.dataset.sale);
+  if(b.dataset.remind)return remind(b.dataset.remind);
+  if(b.dataset.cust)return custDetail(b.dataset.cust);
+  if(b.dataset.sf){UI.salesFilter=b.dataset.sf;UI.salesLimit=60;return render()}
+  if(b.dataset.cf){UI.custFilter=b.dataset.cf;return render()}
+  if(b.dataset.rd){UI.repDays=Number(b.dataset.rd);return render()}
+  const a=b.dataset.act;
+  if(a==="more"){UI.salesLimit+=100;return render()}
+  if(a==="addCust")return addCustomer();
+  if(a==="clearSample"){const snap=snapshot();S.customers=[];S.sales=[];S.payments=[];S.sample=false;persist();if(!$("#sheet").hidden)closeSheet();render();toast(t("cleared"),()=>restoreSnap(snap))}
+});
+
+/* ---------- boot ---------- */
+S=load()||fresh();if(!TABS.includes(S.tab))S.tab="today";
+render();
+})();
+</script>
