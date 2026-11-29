@@ -28,6 +28,7 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--font);-webkit-font-smoothing:antialiased}
 body.bn{font-family:var(--fontBn)}
 button,input,textarea,select{font:inherit;color:inherit}
+select.inp{appearance:auto;cursor:pointer}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:10px}
 .num{font-variant-numeric:tabular-nums;font-family:"Inter",var(--fontBn)}
@@ -240,11 +241,11 @@ const T={
   markPaid:"পুরো টাকা পেয়েছি",recvPart:"কিছু টাকা পেয়েছি",del:"মুছুন",delQ:"এই বিক্রিটা মুছে ফেলবেন?",yesDel:"হ্যাঁ, মুছুন",deleted:"মুছে ফেলা হয়েছে",
   markedPaid:"পরিশোধিত হিসেবে চিহ্নিত",receive:"টাকা জমা নিন",recvd:"টাকা জমা হয়েছে",eRecv:"বাকির চেয়ে বেশি নেওয়া যাবে না",
   call:"কল",history:"লেনদেনের হিসাব",balance:"বাকি",sale:"বিক্রি",payment:"জমা",phone:"ফোন",area:"এলাকা",name:"নাম",
-  reminderMsg:(n,a,s)=>`আসসালামু আলাইকুম ${n},\n${s}-এ আপনার ${a} টাকা বাকি আছে। সুবিধামতো সময়ে পরিশোধ করার অনুরোধ রইল। ধন্যবাদ।`,
+  reminderMsg:(n,a,s)=>`আসসালামু আলাইকুম ${n},\n${s}-এ আপনার ${a} বাকি আছে। সুবিধামতো সময়ে পরিশোধ করার অনুরোধ রইল। ধন্যবাদ।`,
   copy:"কপি করুন",copied:"কপি হয়েছে",openSms:"SMS অ্যাপে খুলুন",openWa:"WhatsApp-এ খুলুন",reminderNote:"মেসেজটা কপি করে পাঠান। লিংক সব ফোনে কাজ নাও করতে পারে।",
   d7:"৭ দিন",d30:"৩০ দিন",dailySales:"প্রতিদিনের বিক্রি",cashVsDue:"নগদ বনাম বাকি",topCust:"সেরা কাস্টমার",methods:"পেমেন্টের ধরন",
   summary:(tot,pct,up,due,n,days)=>`গত ${days} দিনে বিক্রি <b>${tot}</b>, আগের ${days} দিনের চেয়ে ${pct}% ${up?"বেশি":"কম"}। এখনো <b>${due}</b> বাকি আছে ${n} জন কাস্টমারের কাছে।`,
-  shop:"দোকানের নাম",owner:"মালিকের নাম",lang:"ভাষা",theme:"থিম",auto:"ফোনের মতো",light:"হালকা",dark:"গাঢ়",backup:"ব্যাকআপ",
+  shop:"দোকানের নাম",currency:"মুদ্রা",owner:"মালিকের নাম",lang:"ভাষা",theme:"থিম",auto:"ফোনের মতো",light:"হালকা",dark:"গাঢ়",backup:"ব্যাকআপ",
   backupHelp:"নিচের লেখাটা কপি করে কোথাও রেখে দিন। পরে এখানে পেস্ট করে সব ফেরত আনা যাবে।",restore:"ব্যাকআপ থেকে ফেরত আনুন",restored:"ডেটা ফেরত এসেছে",badBackup:"ব্যাকআপ লেখাটা ঠিক নেই",
   pasteHere:"ব্যাকআপ লেখা এখানে পেস্ট করুন",resetAll:"সব ডেটা মুছুন",resetQ:"সব বিক্রি ও কাস্টমার মুছে যাবে। নিশ্চিত?",cleared:"সব মুছে ফেলা হয়েছে",
   storageNote:"ডেটা শুধু এই ফোনের ব্রাউজারে থাকে। নিয়মিত ব্যাকআপ রাখুন।",csv:"CSV কপি করুন",
@@ -266,11 +267,11 @@ const T={
   markPaid:"Got full payment",recvPart:"Got part payment",del:"Delete",delQ:"Delete this sale?",yesDel:"Yes, delete",deleted:"Deleted",
   markedPaid:"Marked as paid",receive:"Receive payment",recvd:"Payment recorded",eRecv:"Can't be more than the due",
   call:"Call",history:"Statement",balance:"Due",sale:"Sale",payment:"Payment",phone:"Phone",area:"Area",name:"Name",
-  reminderMsg:(n,a,s)=>`Hello ${n},\nYou have Tk ${a} due at ${s}. Please pay when convenient. Thank you.`,
+  reminderMsg:(n,a,s)=>`Hello ${n},\nYou have ${a} due at ${s}. Please pay when convenient. Thank you.`,
   copy:"Copy",copied:"Copied",openSms:"Open in SMS",openWa:"Open in WhatsApp",reminderNote:"Copy the message and send it. The links may not work on every phone.",
   d7:"7 days",d30:"30 days",dailySales:"Daily sales",cashVsDue:"Cash vs due",topCust:"Top customers",methods:"Payment methods",
   summary:(tot,pct,up,due,n,days)=>`In the last ${days} days you sold <b>${tot}</b>, ${pct}% ${up?"more":"less"} than the ${days} days before. <b>${due}</b> is still due from ${n} customers.`,
-  shop:"Shop name",owner:"Owner name",lang:"Language",theme:"Theme",auto:"Match phone",light:"Light",dark:"Dark",backup:"Backup",
+  shop:"Shop name",currency:"Currency",owner:"Owner name",lang:"Language",theme:"Theme",auto:"Match phone",light:"Light",dark:"Dark",backup:"Backup",
   backupHelp:"Copy this text and keep it somewhere safe. Paste it back here later to restore everything.",restore:"Restore from backup",restored:"Data restored",badBackup:"That backup text isn't valid",
   pasteHere:"Paste backup text here",resetAll:"Delete all data",resetQ:"All sales and customers will be deleted. Are you sure?",cleared:"Everything deleted",
   storageNote:"Data lives only in this phone's browser. Keep regular backups.",csv:"Copy as CSV",
@@ -282,7 +283,25 @@ const BN="০১২৩৪৫৬৭৮৯";
 let S; // state
 const t=k=>T[S.settings.lang][k];
 const bnd=s=>S.settings.lang==="bn"?String(s).replace(/\d/g,d=>BN[d]):String(s);
-const money=v=>{const n=Math.round(v).toLocaleString(S.settings.lang==="bn"?"en-IN":"en-US");return S.settings.lang==="bn"?"৳"+bnd(n):"Tk "+n};
+const CUR={
+ BDT:{sym:"৳",en:"Tk ",name:"Bangladeshi Taka",bn:"বাংলাদেশি টাকা",lakh:1},
+ INR:{sym:"₹",name:"Indian Rupee",bn:"ভারতীয় রুপি",lakh:1},
+ PKR:{sym:"Rs ",name:"Pakistani Rupee",bn:"পাকিস্তানি রুপি",lakh:1},
+ NPR:{sym:"Rs ",name:"Nepalese Rupee",bn:"নেপালি রুপি",lakh:1},
+ LKR:{sym:"Rs ",name:"Sri Lankan Rupee",bn:"শ্রীলঙ্কান রুপি"},
+ USD:{sym:"$",name:"US Dollar",bn:"মার্কিন ডলার"},
+ EUR:{sym:"€",name:"Euro",bn:"ইউরো"},
+ GBP:{sym:"£",name:"British Pound",bn:"ব্রিটিশ পাউন্ড"},
+ SAR:{sym:"SAR ",name:"Saudi Riyal",bn:"সৌদি রিয়াল"},
+ AED:{sym:"AED ",name:"UAE Dirham",bn:"আমিরাতি দিরহাম"},
+ QAR:{sym:"QAR ",name:"Qatari Riyal",bn:"কাতারি রিয়াল"},
+ KWD:{sym:"KWD ",name:"Kuwaiti Dinar",bn:"কুয়েতি দিনার"},
+ MYR:{sym:"RM ",name:"Malaysian Ringgit",bn:"মালয়েশিয়ান রিংগিত"},
+ SGD:{sym:"S$",name:"Singapore Dollar",bn:"সিঙ্গাপুর ডলার"}
+};
+const cur=()=>CUR[S.settings.currency]||CUR.BDT;
+const curSym=()=>{const c=cur();return S.settings.lang==="en"&&c.en?c.en:c.sym};
+const money=v=>{const c=cur();const n=Math.round(v).toLocaleString(c.lakh?"en-IN":"en-US");return curSym()+bnd(n)};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=s=>document.querySelector(s);
 const DAY=864e5;
@@ -325,7 +344,7 @@ function seedData(){
   sales.sort((a,b)=>a.ts-b.ts);sales.forEach((s,i)=>s.no=1001+i);
   return {customers,sales,payments:[],sample:true};
 }
-function fresh(){return{settings:{lang:"bn",theme:"auto",shop:"করিম জেনারেল স্টোর",shopEn:"Karim General Store",area:"Mirpur 10, Dhaka",owner:""},...seedData(),tab:"today"}}
+function fresh(){return{settings:{lang:"bn",theme:"auto",currency:"BDT",shop:"করিম জেনারেল স্টোর",shopEn:"Karim General Store",area:"Mirpur 10, Dhaka",owner:""},...seedData(),tab:"today"}}
 
 /* ---------- derived ---------- */
 const cust=id=>S.customers.find(c=>c.id===id);
@@ -494,7 +513,7 @@ function addSale(preCid){
     const matches=F.q?S.customers.filter(x=>[x.name,x.nameBn,x.phone,x.area].join(" ").toLowerCase().includes(F.q.toLowerCase())).slice(0,6):[];
     sh.innerHTML=`<div class="grab"></div>${head(t("newSale"))}
      <div class="flabel" id="amtL">${t("amount")}</div>
-     <div class="amtview num" aria-labelledby="amtL" aria-live="polite"><span class="cur">${t("tk")}</span>${F.amt?bnd(Number(F.amt).toLocaleString(S.settings.lang==="bn"?"en-IN":"en-US")):`<span style="color:var(--ink3)">${bnd(0)}</span>`}</div>
+     <div class="amtview num" aria-labelledby="amtL" aria-live="polite"><span class="cur">${esc(curSym().trim())}</span>${F.amt?bnd(Number(F.amt).toLocaleString(S.settings.lang==="bn"?"en-IN":"en-US")):`<span style="color:var(--ink3)">${bnd(0)}</span>`}</div>
      <div class="keypad">${["1","2","3","4","5","6","7","8","9","00","0","⌫"].map(k=>`<button class="key num" data-k="${k}" aria-label="${k==="⌫"?"Delete":k}">${k==="⌫"?k:bnd(k)}</button>`).join("")}</div>
      <div class="field"><span class="flabel">${t("status")}</span><div class="seg">${["paid","due","part"].map(k=>`<button class="${k} ${F.status===k?"on":""}" data-st="${k}" aria-pressed="${F.status===k}">${t(k)}</button>`).join("")}</div></div>
      ${F.status==="part"?`<div class="field"><label for="recv">${t("received")}</label><input class="inp num" id="recv" inputmode="numeric" value="${esc(F.recv)}" placeholder="0"></div>`:""}
@@ -585,7 +604,7 @@ function custDetail(cid){
 
 /* --- reminder --- */
 function remind(cid){
-  const c=cust(cid),d=dueOf(cid);const amt=S.settings.lang==="bn"?bnd(d.toLocaleString("en-IN")):d.toLocaleString("en-US");
+  const c=cust(cid),d=dueOf(cid);const amt=money(d);
   const msg=t("reminderMsg")(cname(c),amt,shopName());const ph=(c.phone||"").replace(/\D/g,"");
   openSheet(`${head(t("remind")+" · "+esc(cname(c)))}<div class="msgbox" id="msg">${esc(msg)}</div>
    <p class="sub" style="margin-bottom:12px">${t("reminderNote")}</p>
@@ -616,6 +635,7 @@ function settings(){
      <div class="field"><label for="sn">${t("shop")}</label><input class="inp" id="sn" value="${esc(st_.lang==="bn"?st_.shop:st_.shopEn)}"></div>
      <div class="field"><label for="sa">${t("area")}</label><input class="inp" id="sa" value="${esc(st_.area)}"></div>
      <div class="field"><span class="flabel">${t("lang")}</span><div class="seg" style="grid-template-columns:1fr 1fr"><button class="${st_.lang==="bn"?"on paid":""}" data-l="bn">বাংলা</button><button class="${st_.lang==="en"?"on paid":""}" data-l="en">English</button></div></div>
+     <div class="field"><label for="cur">${t("currency")}</label><select class="inp" id="cur">${Object.entries(CUR).map(([k,c])=>`<option value="${k}" ${(st_.currency||"BDT")===k?"selected":""}>${esc(c.sym.trim())} · ${esc(st_.lang==="bn"?c.bn:c.name)} (${k})</option>`).join("")}</select></div>
      <div class="field"><span class="flabel">${t("theme")}</span><div class="seg">${["auto","light","dark"].map(k=>`<button class="${st_.theme===k?"on paid":""}" data-th="${k}">${t(k)}</button>`).join("")}</div></div>
      <div class="field"><span class="flabel">${t("backup")}</span><p class="sub" style="margin:0">${t("storageNote")} ${t("backupHelp")}</p>
       <div class="msgbox" id="bk" style="max-height:90px;overflow:auto;font-size:11px;font-family:ui-monospace,monospace;word-break:break-all">${esc(bk)}</div>
@@ -625,6 +645,7 @@ function settings(){
     sh.querySelector("[data-close]").onclick=closeSheet;
     sh.querySelector("#sn").onchange=e=>{if(st_.lang==="bn")st_.shop=e.target.value;else st_.shopEn=e.target.value;persist();render()};
     sh.querySelector("#sa").onchange=e=>{st_.area=e.target.value;persist();render()};
+    sh.querySelector("#cur").onchange=e=>{st_.currency=e.target.value;persist();render();draw(sh);toast(t("currency")+" · "+curSym().trim())};
     sh.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{st_.lang=b.dataset.l;persist();render();draw(sh)});
     sh.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{st_.theme=b.dataset.th;persist();render();draw(sh)});
     sh.querySelector("[data-cbk]").onclick=()=>copyText(bk);
